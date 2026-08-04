@@ -99,6 +99,12 @@ body {
   text-transform: uppercase;
 }
 
+/* Homepage-only: eyebrow labels get brand green */
+.home-section .eyebrow,
+.home-section-header .eyebrow {
+  color: var(--xgreen);
+}
+
 /* =====================================================
    NAVIGATION — TOP BAR
    ===================================================== */
@@ -3392,21 +3398,34 @@ body {
   gap: 10px;
   margin-top: 32px;
   padding: 16px 32px;
-  background: rgba(255,255,255,0.96);
-  color: #14120B;
+  background: var(--xgreen);
+  color: #0A1500;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   border-radius: 99px;
   text-decoration: none;
   letter-spacing: 0.01em;
-  backdrop-filter: blur(12px);
   transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms ease, background 200ms ease;
 }
 
 .home-hero-cta:hover {
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.36);
-  background: var(--bone);
+  box-shadow: 0 12px 40px rgba(132,197,31,0.42), 0 4px 16px rgba(0,0,0,0.32);
+  background: #96D523;
+}
+
+.home-hero-accent {
+  color: var(--xgreen);
+  text-shadow: 0 0 48px rgba(132,197,31,0.35);
+}
+
+.home-hero-tagline {
+  margin-top: 18px;
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(132,197,31,0.6);
 }
 
 .home-hero-scroll {
@@ -3468,8 +3487,7 @@ body {
 .scene-statement strong {
   font-style: normal;
   font-weight: 700;
-  color: var(--text-inverse);
-  background: linear-gradient(135deg, #F5F0E6, rgba(245,240,230,0.88));
+  background: linear-gradient(135deg, #84C51F, #B6E05A);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -5514,15 +5532,12 @@ body {
 }
 .vlp-colophon-logo {
   height: 72px;
-  max-width: 110px;
+  max-width: 180px;
   width: auto;
   object-fit: contain;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45));
-  max-width: 180px;
-  object-fit: contain;
   object-position: left center;
-  filter: brightness(0) invert(1);
-  opacity: 0.9;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45));
+  opacity: 0.95;
 }
 .vlp-colophon-venue-name {
   font-family: var(--font-playfair, Georgia, serif);
@@ -5677,11 +5692,11 @@ body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0;
-  border-top: 1px solid var(--border-light);
+  border-top: 2px solid rgba(132,197,31,0.22);
   border-bottom: 1px solid var(--border-light);
   background: var(--bg-card);
   border-radius: 14px;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-card), 0 0 0 1px rgba(132,197,31,0.06) inset;
   overflow: hidden;
 }
 .home-stat-cell {
@@ -5696,7 +5711,7 @@ body {
   font-size: clamp(28px, 5vw, 44px);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--text-primary);
+  color: var(--xgreen);
   line-height: 1;
 }
 .home-stat-cell strong .count-up::after {
@@ -6354,6 +6369,7 @@ body {
   padding: 20px 18px;
   background: var(--bg-card);
   border: 1px solid var(--border-light);
+  border-top: 2px solid var(--block-accent, #84C51F);
   border-radius: 12px;
   text-decoration: none;
   transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
@@ -6403,10 +6419,10 @@ body {
   align-items: center;
   gap: 8px;
   padding: 14px 24px;
-  background: rgba(255,255,255,0.08);
-  border: 1.5px solid rgba(255,255,255,0.2);
+  background: rgba(132,197,31,0.08);
+  border: 1.5px solid rgba(132,197,31,0.32);
   border-radius: 6px;
-  color: rgba(245,240,230,0.9);
+  color: rgba(132,197,31,0.9);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -6415,8 +6431,8 @@ body {
   transition: background 200ms ease, border-color 200ms ease;
 }
 .home-hero-cta-secondary:hover {
-  background: rgba(255,255,255,0.14);
-  border-color: rgba(255,255,255,0.34);
+  background: rgba(132,197,31,0.14);
+  border-color: rgba(132,197,31,0.54);
 }
 
 /* =====================================================

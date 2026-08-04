@@ -103,11 +103,12 @@ export default function Home() {
         <HeroSlideshow />
         <div className="home-hero-content">
           <h1 className="home-hero-headline anim-fade-up delay-2">
-            Know where<br />to go.
+            Know where<br />to <span className="home-hero-accent">go.</span>
           </h1>
           <p className="home-hero-sub anim-fade-up delay-3">
             Cannabis culture travel. City guides, venues, routes and hotels — curated for real travellers.
           </p>
+          <p className="home-hero-tagline anim-fade-up delay-3">Powered by Hemp</p>
           <div className="home-hero-actions anim-fade-up delay-4">
             <MagneticButton>
               <Link href="/cities" className="home-hero-cta">
@@ -195,7 +196,7 @@ export default function Home() {
           <div>
             <p className="eyebrow">Where to go</p>
             <h2 className="home-section-title" style={{ marginTop: "8px" }}>
-              Pick a country.<br />Find the culture.
+              Pick a country.<br />Find the <span style={{ color: "var(--xgreen)" }}>culture.</span>
             </h2>
           </div>
           <Link href="/cities" className="platform-inline-link">Full guide list →</Link>

@@ -3,14 +3,14 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const slides = [
+  { src: "/cities/germany-berlin.png",          city: "Berlin",     country: "Germany" },
+  { src: "/cities/thailand-bangkok.png",        city: "Bangkok",    country: "Thailand" },
+  { src: "/cities/czech-prague.png",            city: "Prague",     country: "Czech Republic" },
+  { src: "/cities/south-africa-cape-town.png",  city: "Cape Town",  country: "South Africa" },
   { src: "/cities/amsterdam-canal-day.png",    city: "Amsterdam",  country: "Netherlands" },
   { src: "/cities/barcelona-terrace.png",       city: "Barcelona",  country: "Spain" },
   { src: "/cities/marbella-marina.png",         city: "Marbella",   country: "Spain" },
   { src: "/cities/tenerife-coast.png",          city: "Tenerife",   country: "Spain" },
-  { src: "/cities/thailand-bangkok.png",        city: "Bangkok",    country: "Thailand" },
-  { src: "/cities/germany-berlin.png",          city: "Berlin",     country: "Germany" },
-  { src: "/cities/czech-prague.png",            city: "Prague",     country: "Czech Republic" },
-  { src: "/cities/south-africa-cape-town.png",  city: "Cape Town",  country: "South Africa" },
 ];
 
 const INTERVAL_MS = 5000;
