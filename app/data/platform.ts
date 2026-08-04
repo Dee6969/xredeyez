@@ -2616,8 +2616,13 @@ export const venues: Venue[] = [
     neighborhood: "Centrum",
     type: "Coffeeshop",
     layer: "cannabis",
-    image: "/cities/amsterdam-canal-day.png",
-    galleryImages: ["/cities/amsterdam-canal-day.png"],
+    image: "/venues/tyson-amsterdam/interior-main.webp",
+    galleryImages: [
+      "/venues/tyson-amsterdam/interior-main.webp",
+      "/venues/tyson-amsterdam/interior-2.webp",
+      "/venues/tyson-amsterdam/interior-3.webp",
+      "/venues/tyson-amsterdam/interior-4.webp",
+    ],
     description: "Mike Tyson's own cannabis brand came to Amsterdam with an interior built like a fight night. Black ceilings, red floors, illuminated 'UNDEFEATED CANNABIS' signage spanning the wall, a floor-to-ceiling Tyson mural, and curved booth seating designed for staying a while. Tobacco-free throughout. Two Amsterdam doors — Spuistraat and Nieuwmarkt — with branded merchandise alongside the menu. The most visually striking cannabis space in the city.",
     highlights: [
       "'UNDEFEATED CANNABIS' illuminated wall sign",
@@ -2646,6 +2651,7 @@ export const venues: Venue[] = [
       tagline: "Fight like a champ. Smoke like a king.",
       logoText: "TYSON 2.0",
       logoUrl: "/venues/tyson-amsterdam/logo.svg",
+      bannerUrl: "/venues/tyson-amsterdam/interior-main.webp",
       foundedYear: 2022,
       socials: {
         instagram: "https://www.instagram.com/tyson20amsterdam/",
