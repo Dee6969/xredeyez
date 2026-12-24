@@ -1701,16 +1701,6 @@
   "area": "Denver"
  },
  {
-  "id": "beast-and-bottle-denver",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Denver%2C_Colorado_skyline_%28cropped_3x5%29.jpg/1280px-Denver%2C_Colorado_skyline_%28cropped_3x5%29.jpg",
-  "src": "/venues/photos/ae0b1e3e4d.jpg",
-  "by": "Quintin Soloviev",
-  "licence": "CC BY 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Denver,_Colorado_skyline_(cropped_3x5).jpg",
-  "area": "Denver"
- },
- {
   "id": "marbella-weed-club",
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Captivating_Views_of_Old_Town_Marbella.jpg/1280px-Captivating_Views_of_Old_Town_Marbella.jpg",
   "src": "/venues/photos/1990cb2eff.jpg",
@@ -1957,16 +1947,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Amsterdam_-_Waterlooplein_-_Waterlooplein_Market.jpg",
   "area": "Waterlooplein market"
- },
- {
-  "id": "restaurant-as-amsterdam",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Vondelpark_Musikpavillon.jpg/1280px-Vondelpark_Musikpavillon.jpg",
-  "src": "/venues/photos/b1526ea19d.jpg",
-  "by": "Hajotthu",
-  "licence": "CC BY 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Vondelpark_Musikpavillon.jpg",
-  "area": "Vondelpark, Amsterdam"
  },
  {
   "id": "terps-army",
@@ -2399,16 +2379,6 @@
   "area": "Sant Antoni market"
  },
  {
-  "id": "tickets-barcelona",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/001_Mercat_de_Sant_Antoni_%28Barcelona%29%2C_fa%C3%A7ana_del_c._Tamarit.jpg/1280px-001_Mercat_de_Sant_Antoni_%28Barcelona%29%2C_fa%C3%A7ana_del_c._Tamarit.jpg",
-  "src": "/venues/photos/0f61bf5c17.jpg",
-  "by": "Enric",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:001_Mercat_de_Sant_Antoni_(Barcelona),_fa%C3%A7ana_del_c._Tamarit.jpg",
-  "area": "Sant Antoni market, near Paral·lel"
- },
- {
   "id": "bar-del-pla-barcelona",
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Barcelona_la_Ribera_9_%288311602708%29.jpg/1280px-Barcelona_la_Ribera_9_%288311602708%29.jpg",
   "src": "/venues/photos/e02aab58b9.jpg",
@@ -2777,16 +2747,6 @@
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Cape_Town_coastal_suburbs_-_CapeTowncoastal4192.jpg",
   "area": "Cape Town's Atlantic coast"
- },
- {
-  "id": "the-test-kitchen-cape-town",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/WoodstockSouthCapeTown.jpg/1280px-WoodstockSouthCapeTown.jpg",
-  "src": "/venues/photos/67b8c6041b.jpg",
-  "by": "Kierano",
-  "licence": "CC BY 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:WoodstockSouthCapeTown.jpg",
-  "area": "Woodstock, Cape Town"
  },
  {
   "id": "the-pot-luck-club-cape-town",

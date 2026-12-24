@@ -11,6 +11,12 @@ const nextConfig: NextConfig = {
     return [
       // Listing removed: we could not confirm this hotel exists.
       { source: "/venues/rosewood-chiang-mai", destination: "/cities/thailand", permanent: false },
+      // Closed for good (checked December 2026).
+      { source: "/venues/tickets-barcelona", destination: "/cities/barcelona", permanent: true },
+      { source: "/venues/the-test-kitchen-cape-town", destination: "/cities/south-africa", permanent: true },
+      { source: "/venues/beast-and-bottle-denver", destination: "/cities/usa", permanent: true },
+      // Reported closed by one source only, so this one stays temporary.
+      { source: "/venues/restaurant-as-amsterdam", destination: "/cities/amsterdam", permanent: false },
       // Merged duplicates. The Fairmont pair already shared one address.
       ...Object.entries(MERGED_VENUES)
         .filter(([from]) => from !== "fairmont-pacific-rim-vancouver")

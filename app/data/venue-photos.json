@@ -1340,14 +1340,6 @@
   "page": "https://commons.wikimedia.org/wiki/File:Denver,_Colorado_skyline_(cropped_3x5).jpg",
   "area": "Denver"
  },
- "beast-and-bottle-denver": {
-  "src": "/venues/photos/ae0b1e3e4d.jpg",
-  "by": "Quintin Soloviev",
-  "licence": "CC BY 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Denver,_Colorado_skyline_(cropped_3x5).jpg",
-  "area": "Denver"
- },
  "marbella-weed-club": {
   "src": "/venues/photos/1990cb2eff.jpg",
   "by": "Milan Trninic",
@@ -1545,14 +1537,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Amsterdam_-_Waterlooplein_-_Waterlooplein_Market.jpg",
   "area": "Waterlooplein market"
- },
- "restaurant-as-amsterdam": {
-  "src": "/venues/photos/b1526ea19d.jpg",
-  "by": "Hajotthu",
-  "licence": "CC BY 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Vondelpark_Musikpavillon.jpg",
-  "area": "Vondelpark, Amsterdam"
  },
  "terps-army": {
   "src": "/venues/photos/8e60924969.jpg",
@@ -1898,14 +1882,6 @@
   "page": "https://commons.wikimedia.org/wiki/File:002_Mercat_de_Sant_Antoni_(Barcelona),_fa%C3%A7ana_del_c._Tamarit.jpg",
   "area": "Sant Antoni market"
  },
- "tickets-barcelona": {
-  "src": "/venues/photos/0f61bf5c17.jpg",
-  "by": "Enric",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:001_Mercat_de_Sant_Antoni_(Barcelona),_fa%C3%A7ana_del_c._Tamarit.jpg",
-  "area": "Sant Antoni market, near Paral·lel"
- },
  "bar-del-pla-barcelona": {
   "src": "/venues/photos/e02aab58b9.jpg",
   "by": "Alain Rouiller",
@@ -2201,14 +2177,6 @@
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Cape_Town_coastal_suburbs_-_CapeTowncoastal4192.jpg",
   "area": "Cape Town's Atlantic coast"
- },
- "the-test-kitchen-cape-town": {
-  "src": "/venues/photos/67b8c6041b.jpg",
-  "by": "Kierano",
-  "licence": "CC BY 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:WoodstockSouthCapeTown.jpg",
-  "area": "Woodstock, Cape Town"
  },
  "the-pot-luck-club-cape-town": {
   "src": "/venues/photos/67b8c6041b.jpg",
