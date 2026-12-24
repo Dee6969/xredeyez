@@ -87,10 +87,10 @@ export default function SavedList({ venues, cities, vibes }: SavedListProps) {
   return (
     <div className="grid gap-3">
       {items.map((item) => (
-        <article key={item.key} className="platform-card flex items-center justify-between gap-4 p-5">
+        <article key={item.key} className="platform-card saved-card">
           <Link href={item.href} data-hover style={{ textDecoration: "none" }}>
-            <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/35">{item.type} / {item.meta}</div>
-            <h2 className="mt-2 font-display text-[28px] leading-none text-[var(--bone)]">{item.title}</h2>
+            <h2>{item.title}</h2>
+            <p>{item.meta}</p>
           </Link>
           <button type="button" data-hover className="save-button is-saved" onClick={() => clear(item.key)}>
             Remove

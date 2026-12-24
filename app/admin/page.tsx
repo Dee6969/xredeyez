@@ -35,13 +35,13 @@ export default async function AdminOverviewPage() {
   const liveCities = cities.filter((c) => c.status === "flagship" || c.status === "live").length;
   const claimed = venues.filter((v) => v.claimStatus === "claimed" || v.claimStatus === "partner").length;
   const partners = venues.filter((v) => v.claimStatus === "partner").length;
-  const activeOutreach = contacts.filter((c) => c.status === "active").length;
-  const unsubscribed = contacts.filter((c) => c.status === "unsubscribed").length;
+  const waiting = contacts.filter((c) => c.status === "sent" || c.status === "followed-up").length;
+  const saidNo = contacts.filter((c) => c.status === "declined").length;
 
   const kpis = [
     { label: "Partner leads", value: partnerLeadCount, href: "/admin/leads", note: "enquiries captured" },
     { label: "Waitlist", value: waitlistCount, href: "/admin/waitlist", note: "premium signups" },
-    { label: "Outreach active", value: activeOutreach, href: "/admin/outreach", note: `${contacts.length} contacts total` },
+    { label: "Outreach", value: waiting, href: "/admin/outreach", note: `waiting for a reply, ${contacts.length} on the list` },
     {
       label: "Revenue",
       value: orders ? orders.revenue : "—",
@@ -79,7 +79,7 @@ export default async function AdminOverviewPage() {
           <div><strong>{claimed}</strong><span>claimed listings</span></div>
           <div><strong>{partners}</strong><span>paying partners</span></div>
           <div><strong>{guides.length}</strong><span>long-form guides</span></div>
-          <div><strong>{unsubscribed}</strong><span>outreach unsubs</span></div>
+          <div><strong>{saidNo}</strong><span>said no to outreach</span></div>
         </div>
       </section>
 

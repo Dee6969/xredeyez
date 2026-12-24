@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   robots: { index: false, follow: false },
   title: "Welcome to XRED EYEZ Partners",
-  description: "Your featured listing is being set up.",
+  description: "Your branded page is being set up.",
 };
 
 export default function OutreachSuccessPage() {
@@ -15,11 +15,11 @@ export default function OutreachSuccessPage() {
           XRED EYEZ PARTNERS
         </div>
         <h1 style={{ fontSize: "clamp(28px, 5vw, 44px)", fontWeight: 700, lineHeight: 1.1, marginBottom: "20px" }}>
-          You&apos;re on the map.
+          You&apos;re a partner.
         </h1>
         <p style={{ fontSize: "15px", color: "rgba(240,235,226,0.65)", lineHeight: 1.7, marginBottom: "32px" }}>
-          Your featured listing will be live within 24 hours. A confirmation has been sent to your email.
-          We&apos;ll be in touch to confirm your map pin placement and guide entry.
+          Thanks for joining. We&apos;ll email you to ask for your photos, links and opening hours,
+          and show you the page before it goes live.
         </p>
         <Link href="/" style={{ color: "#84C51F", fontSize: "13px", textDecoration: "underline" }}>
           Back to XRED EYEZ →

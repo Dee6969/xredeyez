@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
     return [
       // Listing removed: we could not confirm this hotel exists.
       { source: "/venues/rosewood-chiang-mai", destination: "/cities/thailand", permanent: false },
+      // The old outreach console sent automatic sequences. The desk replaced it.
+      { source: "/partners/outreach", destination: "/admin/outreach", permanent: false },
+      { source: "/partners/outreach/unsubscribed", destination: "/partners/outreach/stop", permanent: false },
       // Closed for good (checked December 2026).
       { source: "/venues/tickets-barcelona", destination: "/cities/barcelona", permanent: true },
       { source: "/venues/the-test-kitchen-cape-town", destination: "/cities/south-africa", permanent: true },

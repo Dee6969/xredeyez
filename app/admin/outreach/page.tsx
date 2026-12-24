@@ -1,72 +1,46 @@
+import OutreachDesk, { type DeskVenue } from "../../components/OutreachDesk";
+import { getVenueLayer, venues } from "../../data/platform";
 import { isAdminAuthed } from "../../lib/adminAuth";
-import { formatAdminDate } from "../../lib/adminData";
-import { readContacts } from "../../lib/outreach/store";
+import { optedOutIds, readContacts, readSettings } from "../../lib/outreach/store";
+import { venueTypeToNiche } from "../../lib/outreach/templates";
 
 export const dynamic = "force-dynamic";
 
+async function loadDesk() {
+  try {
+    const [contacts, sender] = await Promise.all([readContacts(), readSettings()]);
+    return { contacts, sender, optedOut: await optedOutIds(contacts) };
+  } catch (err) {
+    console.error("Outreach desk failed to load:", err);
+    return null;
+  }
+}
+
 export default async function AdminOutreachPage() {
   if (!(await isAdminAuthed())) return null;
-
-  const contacts = await readContacts().catch(() => []);
-  const active = contacts.filter((c) => c.status === "active").length;
-  const complete = contacts.filter((c) => c.status === "complete").length;
-  const unsubscribed = contacts.filter((c) => c.status === "unsubscribed").length;
-  const sorted = [...contacts].sort((a, b) => (b.lastSentAt || b.createdAt).localeCompare(a.lastSentAt || a.createdAt));
+  const desk = await loadDesk();
+  const options: DeskVenue[] = venues
+    .filter((venue) => venue.type !== "Market Hub" && venue.claimStatus !== "partner")
+    .map((venue) => ({
+      slug: venue.slug, name: venue.name, city: venue.city,
+      country: venue.country ?? "Other", niche: venueTypeToNiche(venue.type, getVenueLayer(venue)),
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <>
       <header className="adm-page-head">
         <div>
-          <h1>Outreach pipeline</h1>
-          <p className="adm-page-sub">
-            {contacts.length} contacts · daily cron at 08:00 · sequences via Resend.
-          </p>
-        </div>
-        <div className="adm-head-pills">
-          <span className="adm-pill is-green">{active} active</span>
-          <span className="adm-pill">{complete} complete</span>
-          <span className="adm-pill is-red">{unsubscribed} unsubscribed</span>
+          <h1>Outreach</h1>
+          <p className="adm-page-sub">Write to one business at a time about the £9.99 plan. You send each email yourself.</p>
         </div>
       </header>
-
-      {contacts.length === 0 ? (
-        <div className="adm-empty">
-          <strong>No outreach contacts.</strong>
-          <p>Contacts appear once added to the outreach store.</p>
-        </div>
+      {desk ? (
+        <OutreachDesk initial={desk.contacts} optedOut={desk.optedOut} sender={desk.sender} venues={options} />
       ) : (
-        <div className="adm-panel adm-panel-flush">
-          <table className="adm-table">
-            <thead>
-              <tr>
-                <th>Business</th>
-                <th>Sector</th>
-                <th>Sequence</th>
-                <th>Step</th>
-                <th>Status</th>
-                <th>Last sent</th>
-              </tr>
-            </thead>
-            <tbody>
-              {sorted.map((c) => (
-                <tr key={c.id}>
-                  <td>
-                    <strong className="adm-cell-primary">{c.businessName}</strong>
-                    <a className="adm-cell-link" href={`mailto:${c.email}`}>{c.email}</a>
-                  </td>
-                  <td className="adm-cell-sub">{c.sector}</td>
-                  <td className="adm-cell-sub">{c.sequence}</td>
-                  <td className="adm-cell-time">{c.step}</td>
-                  <td>
-                    <span className={`adm-pill${c.status === "active" ? " is-green" : c.status === "unsubscribed" ? " is-red" : ""}`}>
-                      {c.status}
-                    </span>
-                  </td>
-                  <td className="adm-cell-time">{formatAdminDate(c.lastSentAt || c.createdAt)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="adm-empty">
+          <strong>Your list didn&apos;t load.</strong>
+          <p>Storage isn&apos;t responding or isn&apos;t connected. Check that Vercel Blob is connected to this project, then reload.</p>
         </div>
       )}
     </>

@@ -1,9 +1,9 @@
-import { OUTREACH_PRICE } from "../../../lib/outreach/price";
 import Link from "next/link";
+import { OUTREACH_PRICE } from "../../../lib/outreach/price";
 
 export const metadata = {
   title: "XRED EYEZ Partner Package",
-  description: "Everything included in the XRED EYEZ featured listing uplift package.",
+  description: "What the £9.99 a month Launch Partner plan includes.",
 };
 
 export default function OutreachInfoPage() {
@@ -15,18 +15,15 @@ export default function OutreachInfoPage() {
         </div>
 
         <h1 style={{ fontSize: "clamp(32px, 6vw, 52px)", fontWeight: 700, lineHeight: 1.1, marginBottom: "32px" }}>
-          Everything in the<br />Featured Listing Package
+          What you get for {OUTREACH_PRICE.display} a month
         </h1>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginBottom: "40px" }}>
           {[
-            ["Premium map pin", "Your venue pinned above free listings on the city map — the first thing every visitor sees."],
-            ["City guide placement", "Featured in the curated city guide with full description, highlights, and atmosphere tags."],
-            ["Booking / referral CTA", "A direct link from your listing to your booking page or website, tracked monthly."],
-            ["Vibe matching", "Tagged with the exact vibes your customers search for: lounge, social, late-night, and more."],
-            ["Cross-recommendation", "Shown alongside complementary venues in routes, guides, and city plans."],
-            ["Monthly visibility report", "See how many visitors viewed, clicked, and navigated to your venue each month."],
-            ["Partner dashboard (Q3 2025)", "Manage photos, update details, and track performance directly."],
+            ["Your own branded page", "Your name, colours and story on a page of its own, instead of a standard listing."],
+            ["Your photos and links", "Your pictures, plus links to your website, menu or booking page."],
+            ["A partner badge", "Shown on your page and listing while you're a partner."],
+            ["A look before it goes live", "We set the page up with you and show it to you first."],
           ].map(([title, desc]) => (
             <div key={title} style={{ padding: "16px 20px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "6px" }}>
               <div style={{ fontSize: "13px", fontWeight: 600, color: "#f0ebe2", marginBottom: "4px" }}>{title}</div>
@@ -37,10 +34,12 @@ export default function OutreachInfoPage() {
 
         <div style={{ padding: "24px", background: "rgba(132,197,31,0.08)", border: "1px solid rgba(132,197,31,0.25)", borderRadius: "8px", marginBottom: "32px" }}>
           <div style={{ fontSize: "28px", fontWeight: 700, color: "#84C51F" }}>{OUTREACH_PRICE.display} / month</div>
-          <div style={{ fontSize: "13px", color: "rgba(240,235,226,0.6)", marginTop: "4px" }}>Cancel any time. No setup fees. Live within 24 hours.</div>
+          <div style={{ fontSize: "13px", color: "rgba(240,235,226,0.6)", marginTop: "4px" }}>Cancel any time. No setup fee.</div>
         </div>
 
+        {/* Plain link: prefetching it would open a Stripe checkout for every visitor. */}
         <Link
+          prefetch={false}
           href="/api/outreach/stripe-checkout"
           style={{
             display: "inline-block",
