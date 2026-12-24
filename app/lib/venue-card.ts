@@ -1,6 +1,6 @@
 import venuePhotos from "../data/venue-photos.json";
 import { timeZoneFor } from "./hours";
-import { getImageState, getVenueLayer, type DiscoveryLayer, type Venue } from "../data/platform";
+import { getImageState, getVenueLayer, isApproximatePin, type DiscoveryLayer, type Venue } from "../data/platform";
 
 /** Only what a card needs. Keeps list pages light: send this to the client, not Venue. */
 export interface VenueCardData {
@@ -19,6 +19,7 @@ export interface VenueCardData {
   accent: string;
   hours?: string;
   zone: string | null;
+  approxPin: boolean;
   lat?: number;
   lng?: number;
   isPartner: boolean;
@@ -70,6 +71,7 @@ export function toCardData(venue: Venue): VenueCardData {
     accent: venue.brand?.accentColor || "#C2A878",
     hours: venue.openingHours,
     zone: timeZoneFor(venue.cityId, venue.coordinates?.lng),
+    approxPin: isApproximatePin(venue),
     lat: venue.coordinates?.lat,
     lng: venue.coordinates?.lng,
     isPartner,

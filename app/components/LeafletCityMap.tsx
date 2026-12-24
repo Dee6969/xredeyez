@@ -5,10 +5,10 @@ import { useEffect, useState } from "react";
 import L from "leaflet";
 import { glyphFor } from "./mapGlyphs";
 import { MapContainer, Marker, Popup, TileLayer, ZoomControl, useMap, Tooltip } from "react-leaflet";
-import { getCoordinateState, getVenueLayer } from "../data/platform";
+import { getCoordinateState, getVenueLayer, isApproximatePin } from "../data/platform";
 import type { City, Venue } from "../data/platform";
 import { getTileConfig } from "../data/geo";
-import { walkingDirectionsUrl, streetViewUrl } from "./MapActions";
+import { mapSearchUrl, walkingDirectionsUrl, streetViewUrl } from "./MapActions";
 import { trackEvent } from "../lib/analytics";
 
 function FlyTo({ lat, lng, zoom }: { lat: number; lng: number; zoom: number }) {
@@ -222,11 +222,11 @@ export default function LeafletCityMap({
               )}
               <span className="xred-popup-nav">
                 <a
-                  href={walkingDirectionsUrl(venue.entranceLat ?? venue.coordinates.lat!, venue.entranceLng ?? venue.coordinates.lng!, venue.name, venue.address, venue.city, venue.googlePlaceId)}
+                  href={isApproximatePin(venue) ? mapSearchUrl(venue.name, venue.neighborhood, venue.city) : walkingDirectionsUrl(venue.entranceLat ?? venue.coordinates.lat!, venue.entranceLng ?? venue.coordinates.lng!, venue.name, venue.address, venue.city, venue.googlePlaceId)}
                   target="_blank"
                   rel="noreferrer"
-                  onClick={() => trackEvent("directions_click", { venue: venue.id, mode: "walk" })}
-                >➤ Walk</a>
+                  onClick={() => trackEvent("directions_click", { venue: venue.id, mode: isApproximatePin(venue) ? "search" : "walk" })}
+                >➤ {isApproximatePin(venue) ? "Find on map" : "Walk"}</a>
                 {getCoordinateState(venue) === "verified" && (
                 <a
                   href={streetViewUrl(venue.coordinates.lat!, venue.coordinates.lng!, venue.streetViewHeading)}

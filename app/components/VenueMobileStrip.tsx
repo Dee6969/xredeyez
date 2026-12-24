@@ -1,14 +1,15 @@
 "use client";
 import type { Venue } from "../data/platform";
-import { walkingDirectionsUrl, streetViewUrl } from "./MapActions";
-import { getCoordinateState } from "../data/platform";
+import { mapSearchUrl, walkingDirectionsUrl, streetViewUrl } from "./MapActions";
+import { getCoordinateState, isApproximatePin } from "../data/platform";
 import { trackEvent } from "../lib/analytics";
 
 export default function VenueMobileStrip({ venue }: { venue: Venue }) {
   const hasGeo = Boolean(venue.coordinates?.lat && venue.coordinates?.lng);
-  const walkUrl = hasGeo
+  const searchOnly = !hasGeo || isApproximatePin(venue);
+  const walkUrl = !searchOnly
     ? walkingDirectionsUrl(venue.entranceLat ?? venue.coordinates.lat!, venue.entranceLng ?? venue.coordinates.lng!, venue.name, venue.address, venue.city, venue.googlePlaceId)
-    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue.name} ${venue.city}`)}`;
+    : mapSearchUrl(venue.name, venue.neighborhood, venue.city);
 
   return (
     <div className="vlp-mobile-strip">
@@ -45,9 +46,9 @@ export default function VenueMobileStrip({ venue }: { venue: Venue }) {
           target="_blank"
           rel="noopener noreferrer"
           className="vlp-mobile-btn vlp-mobile-btn-primary"
-          onClick={() => trackEvent("directions_click", { venue: venue.id, mode: "walk" })}
+          onClick={() => trackEvent("directions_click", { venue: venue.id, mode: searchOnly ? "search" : "walk" })}
         >
-          ➤ Walk there
+          ➤ {searchOnly ? "Find on map" : "Walk there"}
         </a>
       </div>
     </div>

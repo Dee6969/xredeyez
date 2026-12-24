@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useState, useSyncExternalStore } from "react";
 import type { PickResponse } from "../api/pick/route";
 import type { DiscoveryLayer } from "../data/platform";
-import { walkingDirectionsUrl } from "./MapActions";
+import { mapSearchUrl, walkingDirectionsUrl } from "./MapActions";
 import OpenNow from "./OpenNow";
 import VenueVisual from "./VenueVisual";
 
@@ -95,7 +95,7 @@ export default function Decider({ cities, children }: { cities: DeciderCity[]; c
                 <OpenNow hours={result.hours} zone={result.zone} showClosed />
                 <p className="dec-card-links">
                   {result.lat && result.lng && (
-                    <a href={walkingDirectionsUrl(result.lat, result.lng, result.name, result.address, result.city)} target="_blank" rel="noopener noreferrer">Take me there</a>
+                    <a href={result.approxPin ? mapSearchUrl(result.name, result.neighborhood, result.city) : walkingDirectionsUrl(result.lat, result.lng, result.name, result.address, result.city)} target="_blank" rel="noopener noreferrer">{result.approxPin ? "Find on Google Maps" : "Take me there"}</a>
                   )}
                   <Link href={`/venues/${result.slug}`}>See details</Link>
                 </p>

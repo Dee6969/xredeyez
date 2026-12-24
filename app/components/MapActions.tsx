@@ -46,6 +46,11 @@ export function walkingDirectionsUrl(
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}&travelmode=walking`;
 }
 
+/** Search by name and area, for places whose exact spot is not confirmed. */
+export function mapSearchUrl(name: string, area?: string, city?: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([name, area, city].filter(Boolean).join(", "))}`;
+}
+
 export function streetViewUrl(lat: number, lng: number, heading?: number): string {
   const head = typeof heading === "number" ? `&heading=${heading}` : "";
   return `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lng}${head}`;
@@ -67,6 +72,8 @@ export default function MapActions({
   venueId,
   compact = false,
   streetView = false,
+  approximate = false,
+  area,
 }: {
   lat?: number;
   lng?: number;
@@ -79,21 +86,24 @@ export default function MapActions({
   compact?: boolean;
   /** Street View renders ONLY for venues with verified entrance coordinates. */
   streetView?: boolean;
+  /** No confirmed spot: search the map by name instead of giving directions. */
+  approximate?: boolean;
+  area?: string;
 }) {
   if (!lat || !lng) return null;
 
   return (
     <div className={`map-actions${compact ? " is-compact" : ""}`}>
       <a
-        href={walkingDirectionsUrl(lat, lng, name, address, city, placeId)}
+        href={approximate && name ? mapSearchUrl(name, area, city) : walkingDirectionsUrl(lat, lng, name, address, city, placeId)}
         target="_blank"
         rel="noopener noreferrer"
         className="map-action-btn is-walk"
         data-hover
-        onClick={() => trackEvent("directions_click", { venue: venueId ?? "unknown", mode: "walk" })}
+        onClick={() => trackEvent("directions_click", { venue: venueId ?? "unknown", mode: approximate ? "search" : "walk" })}
       >
         <span className="map-action-icon" aria-hidden>➤</span>
-        Walk there
+        {approximate ? "Find on Google Maps" : "Walk there"}
       </a>
       {streetView && (
       <a

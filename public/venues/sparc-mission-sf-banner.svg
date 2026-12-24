@@ -28,10 +28,10 @@
   
 
   <!-- Accent strip -->
-  <text x="68" y="286" font-family="'Courier New', monospace" font-size="13" fill="#70B840" letter-spacing="1" opacity="0.92">Worker-owned. Consumption lounge. Mission District roots.</text>
+  <text x="68" y="286" font-family="'Courier New', monospace" font-size="13" fill="#70B840" letter-spacing="1" opacity="0.92">Worker-owned. Consumption lounge. Mission Street, SoMa.</text>
   <rect x="68" y="306" width="180" height="2.5" fill="#70B840" opacity="0.85"/>
 
-  <text x="68" y="346" font-family="'Courier New', monospace" font-size="11" fill="rgba(245,240,230,0.4)" letter-spacing="1">Mission District · Dispensary</text>
+  <text x="68" y="346" font-family="'Courier New', monospace" font-size="11" fill="rgba(245,240,230,0.4)" letter-spacing="1">SoMa · Dispensary</text>
 
   <text x="68" y="852" font-family="'Courier New', monospace" font-size="10" fill="#70B840" letter-spacing="3" opacity="0.45">USA</text>
 </svg>

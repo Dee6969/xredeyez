@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import MapActions from "./MapActions";
-import { getCoordinateState, type Venue } from "../data/platform";
+import { getCoordinateState, isApproximatePin, type Venue } from "../data/platform";
 
 const VenueMiniMap = dynamic(() => import("./VenueMiniMap"), {
   ssr: false,
@@ -34,6 +34,7 @@ export default function VenueLocationCard({ venue, accent }: { venue: Venue; acc
               <span>{venue.city}</span>
             </>
           )}
+          {isApproximatePin(venue) && <span>The pin shows the area, not the exact door.</span>}
         </div>
         <MapActions
           lat={venue.entranceLat ?? venue.coordinates?.lat}
@@ -44,6 +45,8 @@ export default function VenueLocationCard({ venue, accent }: { venue: Venue; acc
           placeId={venue.googlePlaceId}
           heading={venue.streetViewHeading}
           venueId={venue.id}
+          approximate={isApproximatePin(venue)}
+          area={venue.neighborhood}
           streetView={getCoordinateState(venue) === "verified"}
         />
         <Link href={`/cities/${venue.cityId}/map?venue=${venue.id}`} className="venue-location-maplink">

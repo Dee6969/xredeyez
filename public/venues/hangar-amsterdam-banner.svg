@@ -28,10 +28,10 @@
   
 
   <!-- Accent strip -->
-  <text x="68" y="286" font-family="'Courier New', monospace" font-size="13" fill="#6FA8DC" letter-spacing="1" opacity="0.92">Industrial warehouse. Riverside. Oost.</text>
+  <text x="68" y="286" font-family="'Courier New', monospace" font-size="13" fill="#6FA8DC" letter-spacing="1" opacity="0.92">Industrial warehouse. Riverside. Noord.</text>
   <rect x="68" y="306" width="180" height="2.5" fill="#6FA8DC" opacity="0.85"/>
 
-  <text x="68" y="346" font-family="'Courier New', monospace" font-size="11" fill="rgba(245,240,230,0.4)" letter-spacing="1">Oost · Restaurant</text>
+  <text x="68" y="346" font-family="'Courier New', monospace" font-size="11" fill="rgba(245,240,230,0.4)" letter-spacing="1">Amsterdam-Noord · Restaurant</text>
 
   <text x="68" y="852" font-family="'Courier New', monospace" font-size="10" fill="#6FA8DC" letter-spacing="3" opacity="0.45">AMSTERDAM</text>
 </svg>
