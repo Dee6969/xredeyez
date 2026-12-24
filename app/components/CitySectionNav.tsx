@@ -16,12 +16,9 @@ export default function CitySectionNav({
   mapHref?: string;
 }) {
   const [active, setActive] = useState<string>(items[0]?.id ?? "");
-  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const heroThreshold = window.innerHeight * 0.55;
     const onScroll = () => {
-      setVisible(window.scrollY > heroThreshold);
       let current = items[0]?.id ?? "";
       for (const item of items) {
         const el = document.getElementById(item.id);
@@ -43,7 +40,7 @@ export default function CitySectionNav({
 
   return (
     <nav
-      className={`city-section-nav${visible ? " is-visible" : ""}`}
+      className="city-section-nav is-visible"
       aria-label="Jump to city section"
     >
       <div className="city-section-nav-inner">

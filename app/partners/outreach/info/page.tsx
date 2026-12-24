@@ -1,3 +1,4 @@
+import { OUTREACH_PRICE } from "../../../lib/outreach/price";
 import Link from "next/link";
 
 export const metadata = {
@@ -35,7 +36,7 @@ export default function OutreachInfoPage() {
         </div>
 
         <div style={{ padding: "24px", background: "rgba(132,197,31,0.08)", border: "1px solid rgba(132,197,31,0.25)", borderRadius: "8px", marginBottom: "32px" }}>
-          <div style={{ fontSize: "28px", fontWeight: 700, color: "#84C51F" }}>£49 / month</div>
+          <div style={{ fontSize: "28px", fontWeight: 700, color: "#84C51F" }}>{OUTREACH_PRICE.display} / month</div>
           <div style={{ fontSize: "13px", color: "rgba(240,235,226,0.6)", marginTop: "4px" }}>Cancel any time. No setup fees. Live within 24 hours.</div>
         </div>
 
@@ -54,7 +55,7 @@ export default function OutreachInfoPage() {
             marginBottom: "16px",
           }}
         >
-          Complete Setup — £49/month
+          Complete setup for {OUTREACH_PRICE.display}/month
         </Link>
 
         <div style={{ marginTop: "24px", fontSize: "13px", color: "rgba(240,235,226,0.4)" }}>

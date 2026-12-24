@@ -1,6 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { CartProvider, useCart } from "./CartContext";
+import { SHOP_OPEN } from "../lib/shop";
 import CartDrawer from "./CartDrawer";
 
 /**
@@ -13,6 +14,7 @@ import CartDrawer from "./CartDrawer";
 function ScopedCartDrawer() {
   const pathname = usePathname();
   const { itemCount } = useCart();
+  if (!SHOP_OPEN) return null;
   if (!pathname?.startsWith("/shop") && itemCount === 0) return null;
   return <CartDrawer />;
 }

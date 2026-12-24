@@ -1,15 +1,26 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Bricolage_Grotesque, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import ReadingProgress from "./components/ReadingProgress";
+import "./refresh.css";
 import ShopProviders from "./components/ShopProviders";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { organizationSchema, toJsonLd } from "./lib/schema";
 
-const playfair = Playfair_Display({
+const head = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-head",
+  display: "swap",
+  // The automatic stand-in is a serif; use the device sans while this loads
+  adjustFontFallback: false,
+  fallback: ["system-ui", "sans-serif"],
+});
+
+// The XRED EYEZ wordmark only.
+const logo = Playfair_Display({
+  subsets: ["latin"],
+  weight: "700",
+  variable: "--font-logo",
   display: "swap",
 });
 
@@ -46,7 +57,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`h-full ${playfair.variable} ${inter.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`h-full ${head.variable} ${logo.variable} ${inter.variable}`}>
       <head>
         <meta name="google-site-verification" content="zNE8Nv4Ff4leTc2HsYZSA1kD1D_y6v_bz2-Vy58P-cw" />
       </head>
@@ -55,7 +66,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: toJsonLd(organizationSchema()) }}
         />
-        <ReadingProgress />
         <ShopProviders>
           {children}
         </ShopProviders>

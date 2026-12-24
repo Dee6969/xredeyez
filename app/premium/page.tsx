@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PlatformShell from "../components/PlatformShell";
 import Reveal from "../components/Reveal";
+import { cities, venues } from "../data/platform";
 
 export const metadata = {
   title: "Premium Membership — Full City Access, Routes & Saves | XRED EYEZ",
@@ -90,7 +91,7 @@ export default function PremiumPage() {
           ══════════════════════════════════════ */}
       <Reveal>
         <section className="prem-hero">
-          <div className="eyebrow prem-eyebrow">PREMIUM</div>
+          <div className="eyebrow prem-eyebrow">Premium</div>
           <h1 className="prem-headline">
             Unlock the full<br />
             <span className="prem-headline-gold">travel layer.</span>
@@ -108,17 +109,17 @@ export default function PremiumPage() {
 
           <div className="prem-stats-row">
             <div className="prem-stat">
-              <strong>245+</strong>
+              <strong>{venues.length}</strong>
               <span>Venues indexed</span>
             </div>
             <div className="prem-stat-sep" />
             <div className="prem-stat">
-              <strong>12</strong>
+              <strong>{cities.length}</strong>
               <span>Cities live</span>
             </div>
             <div className="prem-stat-sep" />
             <div className="prem-stat">
-              <strong>60+</strong>
+              <strong>{cities.reduce((total, city) => total + city.routes.length, 0)}</strong>
               <span>Curated routes</span>
             </div>
             <div className="prem-stat-sep" />

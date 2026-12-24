@@ -67,17 +67,16 @@ export default function SavedList({ venues, cities, vibes }: SavedListProps) {
   if (!items.length) {
     return (
       <div className="platform-panel">
-        <div className="eyebrow">EMPTY BOARD</div>
-        <h2 className="mt-4 font-display text-[36px] leading-none text-[var(--bone)]">Start building your map.</h2>
+                <h2 className="font-display text-[36px] leading-none text-[var(--bone)]">Nothing saved yet</h2>
         <p className="mt-5 max-w-2xl text-[16px] leading-7 text-white/60">
-          Save venues, cities, and vibes as you explore. Your board stays on this device for now; profile sync comes later.
+          Save venues, cities, and vibes as you explore. They are kept on this device.
         </p>
         <div className="platform-action-row">
           <Link href="/explore" data-hover className="platform-primary-action">
-            Explore Now
+            Find a place
           </Link>
           <Link href="/cities/amsterdam/map" data-hover className="platform-secondary-action">
-            Amsterdam Map
+            Open the Amsterdam map
           </Link>
         </div>
       </div>

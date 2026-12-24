@@ -26,10 +26,9 @@ export default function MapIndexPage() {
   return (
     <PlatformShell>
       <div className="map-index-header">
-        <div className="eyebrow map-eyebrow">MAP</div>
-        <h1 className="map-index-title">The network, live.</h1>
+        <h1 className="map-index-title">Map</h1>
         <p className="map-index-sub">
-          {liveCities.length} cities live · tap a pin · filter by vibe · save what matters.
+          Tap a pin, or choose from {liveCities.length} destinations below.
         </p>
       </div>
 
@@ -79,7 +78,7 @@ export default function MapIndexPage() {
       {comingCities.length > 0 && (
         <div className="map-index-coming">
           <div className="eyebrow" style={{ marginBottom: "8px" }}>Coming soon</div>
-          <p style={{ fontSize: "14px", color: "var(--text-muted)", fontFamily: "var(--font-mono, monospace)" }}>
+          <p style={{ fontSize: "14px", color: "var(--text-muted)", fontFamily: "var(--font-inter), system-ui, sans-serif" }}>
             {comingCities.map(c => c.name).join(" · ")}
           </p>
         </div>

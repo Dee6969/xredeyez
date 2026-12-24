@@ -23,7 +23,7 @@ export default async function VibesPage({
   return (
     <PlatformShell>
       <section className="platform-hero">
-        <div className="eyebrow">VIBES</div>
+        <div className="eyebrow">Vibes</div>
         <h1 className="platform-title">Choose the feeling first.</h1>
         <p className="platform-lede">
           Not every search starts with a place. Sometimes it starts with mood, pace, or what kind of night you want.
@@ -66,7 +66,7 @@ export default async function VibesPage({
           </div>
         </div>
         {matches.length > 0 ? (
-          <div className="platform-card-grid">
+          <div className="vt-grid">
             {matches.map((venue) => (
               <VenueCard key={venue.id} venue={venue} />
             ))}

@@ -6,12 +6,12 @@ import { trackEvent } from "../lib/analytics";
 import type { SearchItem, SearchResponse } from "../api/search/route";
 
 const QUICK_LINKS: SearchItem[] = [
-  { type: "city", label: "Amsterdam", sublabel: "Netherlands", href: "/cities/amsterdam", meta: "Flagship" },
+  { type: "city", label: "Amsterdam", sublabel: "Netherlands", href: "/cities/amsterdam", meta: "Live guide" },
   { type: "city", label: "Barcelona", sublabel: "Spain", href: "/cities/barcelona", meta: "Live guide" },
   { type: "city", label: "Berlin", sublabel: "Germany", href: "/cities/germany", meta: "Live guide" },
   { type: "city", label: "Prague", sublabel: "Czech Republic", href: "/cities/czech-republic", meta: "Live guide" },
   { type: "city", label: "Bangkok", sublabel: "Thailand", href: "/cities/thailand", meta: "Live guide" },
-  { type: "venue", label: "Coffeeshops", sublabel: "Cannabis layer", href: "/explore" },
+  { type: "venue", label: "Coffeeshops", sublabel: "All cities", href: "/explore?type=cannabis" },
 ];
 
 function useDebounce<T>(value: T, ms: number): T {
@@ -95,8 +95,13 @@ export default function GlobalSearch() {
         setOpen(true);
       }
     };
+    const openSearch = () => setOpen(true);
     window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
+    window.addEventListener("xred-open-search", openSearch);
+    return () => {
+      window.removeEventListener("keydown", handler);
+      window.removeEventListener("xred-open-search", openSearch);
+    };
   }, []);
 
   // Focus + reset on open/close

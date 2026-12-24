@@ -130,7 +130,7 @@ export const guides: Guide[] = [
     slug: "prague-cannabis-guide-2026",
     title: "Prague Cannabis Guide 2026",
     subtitle: "Czech Republic's evolving cannabis scene — decriminalisation, social clubs and what travellers need to know.",
-    cityId: "prague",
+    cityId: "czech-republic",
     city: "Prague",
     country: "Czech Republic",
     heroImage: "/cities/czech-prague.png",
@@ -175,7 +175,7 @@ export const guides: Guide[] = [
         body: "Prague is one of the most interesting cannabis markets to watch in Europe right now. The combination of progressive legislation, a growing social club infrastructure, high-quality domestic cultivation and a city already attracting international cannabis tourists creates the conditions for a scene that could rival Amsterdam within five years.\n\nXRED EYEZ will continue to expand its Prague coverage as the market develops, including new venue listings, neighbourhood guides and regulatory updates. If you're planning a trip and want current intel, the XRED EYEZ Prague city guide has the most up-to-date information on what's open and accessible.",
       },
     ],
-    relatedCitySlug: "prague",
+    relatedCitySlug: "czech-republic",
   },
   {
     slug: "tenerife-cannabis-guide-2026",

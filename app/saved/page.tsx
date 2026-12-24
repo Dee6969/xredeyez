@@ -14,10 +14,10 @@ export default function SavedPage() {
   return (
     <PlatformShell>
       <section className="platform-hero">
-        <div className="eyebrow">SAVED</div>
+        <div className="eyebrow">Saved</div>
         <h1 className="platform-title">Your private map.</h1>
         <p className="platform-lede">
-          Places, cities, and vibes you want to come back to. Local board now, member sync later.
+          Places, cities, and vibes you want to come back to. They are kept on this device.
         </p>
       </section>
 

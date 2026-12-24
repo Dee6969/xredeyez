@@ -85,7 +85,7 @@ export default async function ShopPage() {
             color: "rgba(245,240,230,0.6)",
             maxWidth: "420px",
             lineHeight: 1.6,
-            fontFamily: "var(--font-playfair, Georgia, serif)",
+            fontFamily: "var(--font-head, Georgia, serif)",
             fontStyle: "italic",
           }}
         >

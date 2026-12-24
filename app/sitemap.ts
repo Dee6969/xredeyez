@@ -1,3 +1,4 @@
+import { SHOP_OPEN } from "./lib/shop";
 import type { MetadataRoute } from "next";
 import { cities, venues } from "./data/platform";
 import { guides } from "./data/guides";
@@ -29,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/partners/list`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/vibes`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     { url: `${BASE}/news`, lastModified: now, changeFrequency: "daily", priority: 0.6 },
-    { url: `${BASE}/shop`, lastModified: now, changeFrequency: "weekly", priority: 0.5 },
+    ...(SHOP_OPEN ? [{ url: `${BASE}/shop`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.5 }] : []),
     { url: `${BASE}/vault`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE}/trips`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
   ];

@@ -64,7 +64,7 @@ export default function PartnerActions({
         </a>
       )}
       <Link href={`/partners/claim?venue=${venue.slug}`} data-hover className="platform-secondary-action">
-        {venue.claimStatus === "unclaimed" ? "Claim Listing" : "Partner Enquiry"}
+        {venue.claimStatus !== "partner" ? "Claim Listing" : "Partner Enquiry"}
       </Link>
     </div>
   );

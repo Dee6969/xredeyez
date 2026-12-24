@@ -292,6 +292,7 @@ function matchesFeedKeywords(feed: FeedSource, title: string, description: strin
 
 async function readFeed(feed: FeedSource) {
   const response = await fetch(feed.url, {
+    signal: AbortSignal.timeout(8000),
     next: { revalidate: 60 * 60 * 24 },
     headers: {
       "User-Agent": "XRED-EYEZ-News-Signals/1.0",

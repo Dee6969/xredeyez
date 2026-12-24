@@ -29,7 +29,6 @@ export default function VenueMiniMap({ venue }: { venue: Venue }) {
         doubleClickZoom={false}
         touchZoom={false}
         keyboard={false}
-        attributionControl={false}
         className="venue-minimap-canvas"
       >
         <TileLayer url={tiles.url} attribution={tiles.attribution} maxZoom={tiles.maxZoom} />

@@ -54,12 +54,11 @@ export default function ClinicDirectoryPage() {
 
       <Reveal>
         <section className="platform-section medical-hero">
-          <nav className="vlp-breadcrumb" style={{ padding: "0 0 18px" }} aria-label="Breadcrumb">
+          <nav className="crumbs" style={{ padding: "0 0 18px" }} aria-label="Breadcrumb">
             <Link href="/medical">Medical Cannabis UK</Link>
-            <span aria-hidden>/</span>
             <span aria-current="page">Clinics compared</span>
           </nav>
-          <div className="eyebrow">CLINICS COMPARED</div>
+          <div className="eyebrow">Clinics compared</div>
           <h1 className="platform-section-title medical-hero-title">
             Every regulated clinic, one honest table.
           </h1>

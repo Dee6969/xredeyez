@@ -74,7 +74,7 @@ function SuccessContent() {
           maxWidth: "440px",
           lineHeight: 1.7,
           marginBottom: "48px",
-          fontFamily: "var(--font-playfair, Georgia, serif)",
+          fontFamily: "var(--font-head, Georgia, serif)",
           fontStyle: "italic",
         }}
       >

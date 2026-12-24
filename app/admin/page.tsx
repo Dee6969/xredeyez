@@ -33,7 +33,7 @@ export default async function AdminOverviewPage() {
   ]);
 
   const liveCities = cities.filter((c) => c.status === "flagship" || c.status === "live").length;
-  const claimed = venues.filter((v) => v.claimStatus !== "unclaimed").length;
+  const claimed = venues.filter((v) => v.claimStatus === "claimed" || v.claimStatus === "partner").length;
   const partners = venues.filter((v) => v.claimStatus === "partner").length;
   const activeOutreach = contacts.filter((c) => c.status === "active").length;
   const unsubscribed = contacts.filter((c) => c.status === "unsubscribed").length;

@@ -4,8 +4,8 @@ Every revenue line, the surface that sells it, the event that measures it, and w
 
 | Revenue line | Price | Selling surfaces | Conversion event(s) | Status / unblock |
 |---|---|---|---|---|
-| Partner listing — Starter | €49/mo | `/partners/list`, unclaimed banners on venue pages, "Own a city moment" flow cards | `listing_claim_click` → `enquiry_submit` | **Funnel now captures leads** (was losing 100%). Unblock recurring billing: Stripe prices per package (Phase 3) |
-| Partner listing — Featured | €149/mo | same + top-of-section placement proof | same | same |
+| Partner listing — Launch | £9.99/mo | `/partners/list`, unclaimed banners on venue pages, "Own a city moment" flow cards | `listing_claim_click` → `enquiry_submit` | **Funnel now captures leads** (was losing 100%). Unblock recurring billing: Stripe prices per package (Phase 3) |
+| Partner listing — Featured | £49.99/mo | same + top-of-section placement proof | same | same |
 | Premium Partner | €299/mo | same + brand-room venue pages (`VenueBrand` already supports it) | same | same |
 | City Sponsor | custom | `/partners/list` sponsor tier, route sponsor slots on city pages, `FeaturedPlacement` type | `partner_click`, `enquiry_submit` | Inventory exists in data; needs sales collateral + dashboard proof |
 | Premium traveller | ~€? /mo founding rate | `/premium`, save-limit moment (10 free saves), locked route cards on every live city, vault waitlist | `premium_click` (sources: `save_limit`, `city_routes_<slug>`), `waitlist_join` | Waitlist capture now durable. Unblock: Stripe subscription + auth (Phase 2). Founding-rate promise: honour blob waitlist records |

@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import { SHOP_OPEN } from "@/app/lib/shop";
 import getStripe from "@/app/lib/stripe";
 
 export async function POST(req: NextRequest) {
+  if (!SHOP_OPEN) {
+    return NextResponse.json({ error: "The shop is closed" }, { status: 403 });
+  }
+
   try {
     const { items, shipping } = await req.json();
 

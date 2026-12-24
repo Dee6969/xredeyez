@@ -1,308 +1,171 @@
 "use client";
-import { useMemo, useState, useCallback, useRef, useDeferredValue } from "react";
-import VenueCard from "./VenueCard";
-import { discoveryLayers, getVenueLayer, type City, type DiscoveryLayer, type Venue } from "../data/platform";
+import { useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
+import type { DiscoveryLayer } from "../data/platform";
+import { isLayer, LAYERS } from "../lib/layers";
+import { openState } from "../lib/hours";
+import { useNow } from "../lib/use-now";
+import type { VenueCardData } from "../lib/venue-card";
+import VenueTile from "./VenueTile";
 
-type SortOption = "featured" | "alpha" | "city";
+const PAGE = 24;
 
-const SORT_LABELS: Record<SortOption, string> = {
-  featured: "Featured first",
-  alpha: "A – Z",
-  city: "By city",
-};
-
-function tierScore(v: Venue): number {
-  return v.listingTier === "premium" ? 3 : v.listingTier === "featured" ? 2 : 1;
+function kmBetween(a: { lat: number; lng: number }, b: { lat?: number; lng?: number }) {
+  if (!b.lat || !b.lng) return Infinity;
+  const rad = Math.PI / 180;
+  const h = Math.sin(((b.lat - a.lat) * rad) / 2) ** 2
+    + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(((b.lng - a.lng) * rad) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
 }
 
+function distanceLabel(km: number) {
+  if (!Number.isFinite(km)) return undefined;
+  return km < 1 ? `About ${Math.max(50, Math.round(km * 20) * 50)} m away` : `About ${km < 10 ? km.toFixed(1) : Math.round(km)} km away`;
+}
+
+/**
+ * Filters live in the URL (?type=stay&city=amsterdam&q=garden), so a filtered
+ * list can be linked to, shared, and is still there after pressing Back.
+ */
 export default function ExploreDirectory({
-  venues,
+  cards,
   cities,
 }: {
-  venues: Venue[];
-  cities: City[];
+  cards: VenueCardData[];
+  cities: { id: string; name: string }[];
 }) {
-  const [query, setQuery]           = useState("");
-  const deferredQuery                = useDeferredValue(query);
-  const [activeLayer, setActiveLayer] = useState<DiscoveryLayer | "all">("all");
-  const [activeCity, setActiveCity] = useState<string>("all");
-  const [sort, setSort]             = useState<SortOption>("featured");
-  const [sheetOpen, setSheetOpen]   = useState(false);
-  const searchRef = useRef<HTMLInputElement>(null);
-  const isStale = query !== deferredQuery;
+  const [query, setQuery] = useState("");
+  const [layer, setLayer] = useState<DiscoveryLayer | "all">("all");
+  const [city, setCity] = useState("all");
+  const [limit, setLimit] = useState(PAGE);
+  const [openOnly, setOpenOnly] = useState(false);
+  const [here, setHere] = useState<{ lat: number; lng: number } | null>(null);
+  const [locating, setLocating] = useState<"idle" | "busy" | "failed">("idle");
+  const now = useNow();
+  const [ready, setReady] = useState(false);
+  const deferredQuery = useDeferredValue(query);
 
-  const liveCities = useMemo(
-    () => cities.filter(c => c.status === "flagship" || c.status === "live"),
-    [cities]
-  );
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get("type");
+    const cityParam = params.get("city");
+    /* eslint-disable react-hooks/set-state-in-effect -- the page is static, so the URL can only be read after mount */
+    if (isLayer(type)) setLayer(type);
+    if (cityParam && cities.some((c) => c.id === cityParam)) setCity(cityParam);
+    setQuery(params.get("q") ?? "");
+    setReady(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [cities]);
 
-  const filteredVenues = useMemo(() => {
-    let result = venues;
+  useEffect(() => {
+    if (!ready) return;
+    const params = new URLSearchParams();
+    if (layer !== "all") params.set("type", layer);
+    if (city !== "all") params.set("city", city);
+    if (deferredQuery.trim()) params.set("q", deferredQuery.trim());
+    const search = params.toString();
+    window.history.replaceState(window.history.state, "", search ? `?${search}` : window.location.pathname);
+  }, [ready, layer, city, deferredQuery]);
 
-    if (activeLayer !== "all") {
-      result = result.filter(v => getVenueLayer(v) === activeLayer);
-    }
-    if (activeCity !== "all") {
-      result = result.filter(v => v.cityId === activeCity);
-    }
-    if (deferredQuery.trim()) {
-      const q = deferredQuery.toLowerCase();
-      result = result.filter(
-        v =>
-          v.name.toLowerCase().includes(q) ||
-          v.type.toLowerCase().includes(q) ||
-          v.neighborhood.toLowerCase().includes(q) ||
-          v.city.toLowerCase().includes(q) ||
-          v.description.toLowerCase().includes(q)
-      );
-    }
+  const results = useMemo(() => {
+    const q = deferredQuery.trim().toLowerCase();
+    return cards
+      .filter((c) => layer === "all" || c.layer === layer)
+      .filter((c) => city === "all" || c.cityId === city)
+      .filter((c) => !q || [c.name, c.type, c.neighborhood, c.city, c.description].some((t) => t.toLowerCase().includes(q)))
+      .filter((c) => !openOnly || now === null || openState(c.hours, c.zone, now)?.open)
+      .map((card) => ({ card, km: here ? kmBetween(here, card) : null }))
+      .sort((a, b) => (a.km !== null && b.km !== null ? a.km - b.km || 0 : b.card.tier - a.card.tier));
+  }, [cards, layer, city, deferredQuery, openOnly, here, now]);
 
-    if (sort === "featured") {
-      return [...result].sort((a, b) => tierScore(b) - tierScore(a));
-    }
-    if (sort === "alpha") {
-      return [...result].sort((a, b) => a.name.localeCompare(b.name));
-    }
-    return [...result].sort(
-      (a, b) => a.city.localeCompare(b.city) || a.name.localeCompare(b.name)
-    );
-  }, [venues, activeLayer, activeCity, deferredQuery, sort]);
-
-  const resetFilters = useCallback(() => {
-    setQuery("");
-    setActiveLayer("all");
-    setActiveCity("all");
-    setSort("featured");
+  const change = useCallback((apply: () => void) => {
+    apply();
+    setLimit(PAGE);
   }, []);
 
-  const hasFilters = query || activeLayer !== "all" || activeCity !== "all" || sort !== "featured";
+  const reset = () => change(() => { setQuery(""); setLayer("all"); setCity("all"); setOpenOnly(false); setHere(null); });
+  const filtered = Boolean(query) || layer !== "all" || city !== "all" || openOnly || here !== null;
 
-  const cityLabel = activeCity !== "all"
-    ? liveCities.find(c => c.id === activeCity)?.name ?? ""
-    : "";
-  const layerLabel = activeLayer !== "all"
-    ? discoveryLayers.find(l => l.id === activeLayer)?.label ?? ""
-    : "";
+  const toggleNear = () => {
+    if (here) { change(() => setHere(null)); return; }
+    if (!navigator.geolocation) { setLocating("failed"); return; }
+    setLocating("busy");
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => { setLocating("idle"); change(() => { setCity("all"); setHere({ lat: coords.latitude, lng: coords.longitude }); }); },
+      () => setLocating("failed"),
+      { timeout: 10000, maximumAge: 300000 },
+    );
+  };
 
   return (
-    <div className="xdir-root">
-
-      {/* ══════════════════════════════════════
-          STICKY FILTER BAR
-          ══════════════════════════════════════ */}
-      <div className="xdir-bar">
-        {/* Row 1: search + (desktop chips) + controls */}
-        <div className="xdir-bar-row">
-          {/* Search */}
-          <div className="xdir-search-wrap">
-            <svg className="xdir-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    <>
+      <div className="dir-bar">
+        <div className="dir-fields">
+          <label className="dir-search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
             </svg>
             <input
-              ref={searchRef}
               type="search"
               value={query}
-              onChange={e => setQuery(e.target.value)}
-              placeholder="Search venues, types, neighbourhoods…"
-              className={`xdir-search-input${isStale ? " is-stale" : ""}`}
+              onChange={(e) => change(() => setQuery(e.target.value))}
+              placeholder="Name or area"
+              aria-label="Search places by name or area"
               autoComplete="off"
-              autoCorrect="off"
               spellCheck={false}
-              aria-label="Search venues"
             />
-            {query && (
-              <button
-                type="button"
-                className="xdir-search-clear"
-                onClick={() => { setQuery(""); searchRef.current?.focus(); }}
-                aria-label="Clear search"
-              >✕</button>
-            )}
-          </div>
-
-          {/* Layer chips — desktop only, inline */}
-          <div className="xdir-layer-chips" role="group" aria-label="Filter by category">
-            <button
-              type="button"
-              className={`xdir-chip${activeLayer === "all" ? " is-active" : ""}`}
-              onClick={() => setActiveLayer("all")}
-            >All</button>
-            {discoveryLayers.map(layer => (
-              <button
-                key={layer.id}
-                type="button"
-                className={`xdir-chip${activeLayer === layer.id ? " is-active" : ""}`}
-                onClick={() => setActiveLayer(layer.id)}
-              >{layer.label}</button>
-            ))}
-          </div>
-
-          {/* City + sort selects — desktop */}
-          <div className="xdir-bar-selects">
-            <select
-              className="xdir-select"
-              value={activeCity}
-              onChange={e => setActiveCity(e.target.value)}
-              aria-label="Filter by city"
-            >
-              <option value="all">All cities</option>
-              {liveCities.map(c => (
-                <option key={c.id} value={c.id}>{c.name}</option>
-              ))}
-            </select>
-
-            <select
-              className="xdir-select"
-              value={sort}
-              onChange={e => setSort(e.target.value as SortOption)}
-              aria-label="Sort order"
-            >
-              {(Object.keys(SORT_LABELS) as SortOption[]).map(s => (
-                <option key={s} value={s}>{SORT_LABELS[s]}</option>
-              ))}
-            </select>
-          </div>
-
-          {/* Mobile filter toggle */}
-          <button
-            type="button"
-            className={`xdir-filter-btn${hasFilters && (activeCity !== "all" || sort !== "featured") ? " has-filters" : ""}`}
-            onClick={() => setSheetOpen(true)}
-            aria-label="Open filters"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
-              <line x1="4" y1="6" x2="20" y2="6"/>
-              <line x1="8" y1="12" x2="16" y2="12"/>
-              <line x1="11" y1="18" x2="13" y2="18"/>
-            </svg>
-            <span>Filters</span>
-            {(activeCity !== "all" || sort !== "featured") && <span className="xdir-filter-dot" />}
-          </button>
+          </label>
+          <select value={city} onChange={(e) => change(() => setCity(e.target.value))} aria-label="City" className="dir-select">
+            <option value="all">All cities</option>
+            {cities.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
         </div>
-
-        {/* Row 2: layer chips — mobile horizontal scroll */}
-        <div className="xdir-mobile-cats" role="group" aria-label="Filter by category">
-          <button
-            type="button"
-            className={`xdir-chip${activeLayer === "all" ? " is-active" : ""}`}
-            onClick={() => setActiveLayer("all")}
-          >All</button>
-          {discoveryLayers.map(layer => (
+        <div className="seg" role="group" aria-label="Filters">
+          <button type="button" className={`seg-btn is-quick${here ? " is-active" : ""}`} aria-pressed={here !== null} onClick={toggleNear} disabled={locating === "busy"}>
+            {locating === "busy" ? "Finding you" : "Near me"}
+          </button>
+          <button type="button" className={`seg-btn is-quick${openOnly ? " is-active" : ""}`} aria-pressed={openOnly} onClick={() => change(() => setOpenOnly((v) => !v))}>
+            Open now
+          </button>
+          {[{ id: "all" as const, label: "All" }, ...LAYERS].map((item) => (
             <button
-              key={layer.id}
+              key={item.id}
               type="button"
-              className={`xdir-chip${activeLayer === layer.id ? " is-active" : ""}`}
-              onClick={() => setActiveLayer(layer.id)}
-            >{layer.label}</button>
+              className={`seg-btn${layer === item.id ? " is-active" : ""}`}
+              aria-pressed={layer === item.id}
+              onClick={() => change(() => setLayer(item.id))}
+            >
+              {item.label}
+            </button>
           ))}
         </div>
       </div>
 
-      {/* ══════════════════════════════════════
-          RESULTS META
-          ══════════════════════════════════════ */}
-      <div className="xdir-meta" aria-live="polite">
-        <span className="xdir-count">{filteredVenues.length} {filteredVenues.length === 1 ? "place" : "places"}</span>
-        {cityLabel  && <><span className="xdir-meta-sep">·</span><span className="xdir-meta-tag">{cityLabel}</span></>}
-        {layerLabel && <><span className="xdir-meta-sep">·</span><span className="xdir-meta-tag">{layerLabel}</span></>}
-        {query      && <><span className="xdir-meta-sep">·</span><span className="xdir-meta-tag">&ldquo;{query}&rdquo;</span></>}
-        {hasFilters && (
-          <button type="button" className="xdir-clear-all" onClick={resetFilters}>
-            Clear all
-          </button>
-        )}
+      <div className="dir-count" aria-live="polite">
+        <span>{results.length} {results.length === 1 ? "place" : "places"}</span>
+        {locating === "failed" && <span role="status">Couldn&apos;t get your location. Allow it in your browser, or pick a city.</span>}
+        {openOnly && <span>Based on listed hours</span>}
+        {filtered && <button type="button" onClick={reset}>Clear filters</button>}
       </div>
 
-      {/* ══════════════════════════════════════
-          VENUE GRID
-          ══════════════════════════════════════ */}
-      {filteredVenues.length > 0 ? (
-        <div className="platform-card-grid">
-          {filteredVenues.map(venue => (
-            <VenueCard key={venue.id} venue={venue} />
-          ))}
+      {results.length > 0 ? (
+        <div className="vt-grid">
+          {results.slice(0, limit).map(({ card, km }) => <VenueTile key={card.id} card={card} distance={km === null ? undefined : distanceLabel(km)} />)}
         </div>
       ) : (
-        <div className="xdir-empty">
-          <span className="xdir-empty-icon" aria-hidden="true">◈</span>
-          <p className="xdir-empty-title">No places found.</p>
-          <p className="xdir-empty-sub">Try different filters or broaden your search.</p>
-          <button type="button" className="xdir-clear-all" style={{ marginTop: "16px" }} onClick={resetFilters}>
-            Clear all filters
-          </button>
+        <div className="dir-empty">
+          <h2>No places match those filters</h2>
+          <p>Try another city or type, or clear the filters to see everything.</p>
+          <button type="button" className="btn-quiet" onClick={reset}>Clear filters</button>
         </div>
       )}
 
-      {/* ══════════════════════════════════════
-          MOBILE FILTER SHEET
-          ══════════════════════════════════════ */}
-      {sheetOpen && (
-        <div className="xdir-sheet-overlay" onClick={() => setSheetOpen(false)} aria-hidden="true" />
-      )}
-      <div
-        className={`xdir-sheet${sheetOpen ? " is-open" : ""}`}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Filters"
-        aria-hidden={!sheetOpen}
-      >
-        <div className="xdir-sheet-head">
-          <span>Filters</span>
-          <button type="button" onClick={() => setSheetOpen(false)} aria-label="Close filters" className="xdir-sheet-close">✕</button>
-        </div>
-
-        <div className="xdir-sheet-body">
-          <div className="xdir-sheet-section">
-            <div className="xdir-sheet-label">City</div>
-            <div className="xdir-sheet-chips">
-              <button
-                type="button"
-                className={`xdir-chip${activeCity === "all" ? " is-active" : ""}`}
-                onClick={() => setActiveCity("all")}
-              >All cities</button>
-              {liveCities.map(c => (
-                <button
-                  key={c.id}
-                  type="button"
-                  className={`xdir-chip${activeCity === c.id ? " is-active" : ""}`}
-                  onClick={() => { setActiveCity(c.id); }}
-                >{c.name}</button>
-              ))}
-            </div>
-          </div>
-
-          <div className="xdir-sheet-section">
-            <div className="xdir-sheet-label">Sort</div>
-            <div className="xdir-sheet-chips">
-              {(Object.keys(SORT_LABELS) as SortOption[]).map(s => (
-                <button
-                  key={s}
-                  type="button"
-                  className={`xdir-chip${sort === s ? " is-active" : ""}`}
-                  onClick={() => setSort(s)}
-                >{SORT_LABELS[s]}</button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="xdir-sheet-footer">
-          {hasFilters && (
-            <button type="button" className="xdir-clear-all" onClick={() => { resetFilters(); setSheetOpen(false); }}>
-              Clear all
-            </button>
-          )}
-          <button
-            type="button"
-            className="platform-primary-action"
-            style={{ minHeight: "44px", fontSize: "14px" }}
-            onClick={() => setSheetOpen(false)}
-          >
-            Show {filteredVenues.length} {filteredVenues.length === 1 ? "place" : "places"}
+      {results.length > limit && (
+        <div className="more-row">
+          <button type="button" className="btn-quiet" onClick={() => setLimit((n) => n + PAGE)}>
+            Show {Math.min(PAGE, results.length - limit)} more
           </button>
         </div>
-      </div>
-
-    </div>
+      )}
+    </>
   );
 }

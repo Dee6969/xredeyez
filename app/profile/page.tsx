@@ -12,17 +12,16 @@ export default function ProfilePage() {
   return (
     <PlatformShell>
       <section className="platform-hero">
-        <div className="eyebrow">PROFILE STUB</div>
-        <h1 className="platform-title">Your member layer.</h1>
+        <h1 className="platform-title">Your profile</h1>
         <p className="platform-lede">
-          Auth comes later. For launch, saved places work locally and the profile explains what sync unlocks.
+          Accounts are not open yet. Anything you save is kept on this device.
         </p>
         <div className="platform-action-row">
           <Link href="/saved" data-hover className="platform-primary-action">
-            Open Saved
+            View saved places
           </Link>
           <Link href="/vault" data-hover className="platform-secondary-action">
-            Join Vault
+            Join the waitlist
           </Link>
         </div>
       </section>

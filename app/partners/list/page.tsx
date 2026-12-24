@@ -130,7 +130,7 @@ export default function ListYourBusinessPage() {
             Claim existing listing
           </Link>
         </div>
-        <p style={{ marginTop: "20px", fontSize: "13px", color: "var(--text-muted)", fontFamily: "'Courier New', monospace", letterSpacing: "0.08em" }}>
+        <p style={{ marginTop: "20px", fontSize: "13px", color: "var(--text-muted)", fontFamily: "var(--font-inter), system-ui, sans-serif", letterSpacing: "0.08em" }}>
           Listings from £9.99/month · No setup fee · Cancel anytime
         </p>
       </section>

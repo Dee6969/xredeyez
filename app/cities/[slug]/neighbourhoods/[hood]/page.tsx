@@ -225,7 +225,7 @@ export default async function NeighbourhoodPage({ params }: HoodPageProps) {
           </div>
 
           {hoodVenues.length > 0 ? (
-            <div className="platform-card-grid">
+            <div className="vt-grid">
               {hoodVenues.map(venue => (
                 <VenueCard key={venue.id} venue={venue} />
               ))}
@@ -256,7 +256,7 @@ export default async function NeighbourhoodPage({ params }: HoodPageProps) {
                 Full {city.name} guide →
               </Link>
             </div>
-            <div className="platform-card-grid">
+            <div className="vt-grid">
               {nearbyVenues.map(venue => (
                 <VenueCard key={venue.id} venue={venue} />
               ))}

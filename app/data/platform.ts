@@ -1,5 +1,10 @@
 export type ListingTier = "free" | "featured" | "premium";
-export type ClaimStatus = "unclaimed" | "claimed" | "partner";
+/**
+ * "partner"  = a real commercial relationship.
+ * "showcase" = no relationship; we built the full brand page to show what a
+ *              Premium listing looks like, and it is labelled as an example.
+ */
+export type ClaimStatus = "unclaimed" | "claimed" | "partner" | "showcase";
 export type DiscoveryLayer = "cannabis" | "stay" | "eat" | "do";
 
 export interface VenueBrand {
@@ -84,6 +89,8 @@ export interface Venue {
   referralCode?: string;
   bookingUrl?: string;
   claimStatus: ClaimStatus;
+  /** Shown on the venue page when the photos are not of this exact location. */
+  photoNote?: string;
   brand?: VenueBrand;
 }
 
@@ -202,7 +209,7 @@ export const cities: City[] = [
     name: "Amsterdam",
     country: "Netherlands",
     status: "flagship",
-    summary: "The flagship XRED EYEZ city guide: coffeeshop culture, canal walks, design-led rooms, and easy mobile discovery.",
+    summary: "Coffeeshop culture, canal walks and design-led places to stay.",
     legalContext: "Cannabis is tolerated through licensed coffeeshops, but public rules, age limits, and local etiquette still matter. Keep it respectful, discreet, and location-aware.",
     heroImage: "/cities/amsterdam-canal-day.png",
     vibeIds: ["tourist", "lounge", "hidden", "design", "quiet", "late"],
@@ -268,7 +275,7 @@ export const cities: City[] = [
     name: "Den Haag",
     country: "Netherlands",
     status: "live",
-    summary: "The Hague layer: a compact but active coffeeshop scene, embassy-city calm, beach routes, and a more local Netherlands rhythm beyond Amsterdam.",
+    summary: "A compact but active coffeeshop scene, embassy-city calm, beach routes, and a more local Netherlands rhythm beyond Amsterdam.",
     legalContext: "Dutch coffeeshop tolerance rules still apply: age limits, ID checks, no public nuisance, and shop-by-shop house rules. Keep the route discreet and respectful.",
     heroImage: "/cities/den-haag-binnenhof.jpg",
     vibeIds: ["hidden", "quiet", "tourist", "lounge"],
@@ -294,7 +301,7 @@ export const cities: City[] = [
     name: "Rotterdam",
     country: "Netherlands",
     status: "live",
-    summary: "Rotterdam layer: port-city cannabis culture, modern architecture, nightlife, street food, and a sharper urban pace than Amsterdam.",
+    summary: "Port-city cannabis culture, modern architecture, nightlife, street food, and a sharper urban pace than Amsterdam.",
     legalContext: "Use licensed coffeeshops only, bring ID, avoid street dealing, and respect local no-smoking and public-space rules around busy city zones.",
     heroImage: "/cities/rotterdam-erasmusbrug.jpg",
     vibeIds: ["energy", "design", "social", "late"],
@@ -320,7 +327,7 @@ export const cities: City[] = [
     name: "Tenerife",
     country: "Spain",
     status: "live",
-    summary: "Island social clubs, recovery energy, scenic routes, and relaxed travel utility.",
+    summary: "Island social clubs, recovery energy, scenic routes, and an easy pace.",
     legalContext: "Club access and local rules vary. Confirm requirements before travelling.",
     heroImage: "/cities/tenerife-coast.png",
     vibeIds: ["recovery", "social", "tourist"],
@@ -436,7 +443,7 @@ export const cities: City[] = [
     name: "South Africa",
     country: "Market Guide",
     status: "live",
-    summary: "Wellness, private-use context, cultivation culture, and high-scenery travel.",
+    summary: "Wellness, private-use rules, cultivation culture, and high-scenery travel.",
     legalContext: "Private-use rules and commercial access are not the same thing. Know the difference before travelling.",
     heroImage: "/cities/south-africa-cape-town.png",
     vibeIds: ["recovery", "origin", "creative"],
@@ -451,7 +458,7 @@ export const cities: City[] = [
     name: "Canada",
     country: "Market Guide",
     status: "live",
-    summary: "Canada is a full-market guide: licensed cannabis retail, craft culture, serious hotels, food-led neighbourhoods, and calm city routes across Vancouver, Toronto, and Montreal.",
+    summary: "Licensed cannabis retail, craft culture, serious hotels, food-led neighbourhoods, and calm city routes across Vancouver, Toronto, and Montreal.",
     legalContext: "Cannabis is federally legal across Canada, but purchase channels and public-use rules change by province. Buy from licensed retailers, check local rules, and keep travel plans discreet and respectful.",
     heroImage: "/cities/canada-market-hero.png",
     vibeIds: ["origin", "creative", "recovery"],
@@ -759,7 +766,7 @@ export const venues: Venue[] = [
       "/venues/prix-dami/counter-neon.jpg",
     ],
     description: "Self-described as the largest coffeeshop in the world, Prix d'Ami sits two minutes from Amsterdam Central Station on a cobbled side street. Open from 7am daily, tobacco-free throughout — with tobacco substitutes available at every table — plus a chef-prepared food menu, famous milkshakes, and multiple floors of lounge space. 6,100+ Google reviews at 4.4 stars.",
-    highlights: ["The world's largest coffeeshop", "Open daily from 07:00", "Tobacco-free · substitutes at every table", "Chef-prepared menu & milkshakes", "6,100+ reviews · 4.4★", "2 min from Central Station"],
+    highlights: ["Calls itself the world's largest coffeeshop", "Open daily from 07:00", "Tobacco-free · substitutes at every table", "Chef-prepared menu & milkshakes", "6,100+ reviews · 4.4★", "2 min from Central Station"],
     bestFor: ["Groups", "First-time visitors", "Rainy-day lounge"],
     vibeIds: ["tourist", "lounge", "social"],
     coordinates: { x: 50, y: 28, lat: 52.376747, lng: 4.897478 },
@@ -805,7 +812,6 @@ export const venues: Venue[] = [
     galleryImages: [
       "/venues/bulldog-amsterdam/the-first-interior.jpg",
       "/venues/bulldog-amsterdam/banner-50y.jpg",
-      "/venues/bulldog-amsterdam/foundation.jpg",
     ],
     description: "The original location of the world's most famous coffeeshop brand, open since 1975. Founded by Henk de Vries on Oudezijds Voorburgwal — the canal street that defined Amsterdam's coffeeshop culture. Celebrating 50 years in 2025. The Bulldog The First is the landmark stop that started it all: the history, the brand, the ritual of Amsterdam cannabis culture.",
     highlights: [
@@ -826,7 +832,7 @@ export const venues: Venue[] = [
     partnerUrl: "https://thebulldog.com",
     bookingUrl: "https://thebulldog.com",
     referralCode: "xred-bulldog-first",
-    claimStatus: "partner",
+    claimStatus: "showcase",
     cannabisFriendly: true,
     brand: {
       primaryColor: "#12080A",
@@ -875,7 +881,7 @@ export const venues: Venue[] = [
     featuredWeight: 74,
     partnerUrl: "https://thebulldog.com",
     referralCode: "xred-bulldog-energy",
-    claimStatus: "partner",
+    claimStatus: "showcase",
     cannabisFriendly: true,
     brand: {
       primaryColor: "#12080A",
@@ -922,7 +928,7 @@ export const venues: Venue[] = [
     featuredWeight: 70,
     partnerUrl: "https://thebulldog.com",
     referralCode: "xred-bulldog-rockshop",
-    claimStatus: "partner",
+    claimStatus: "showcase",
     cannabisFriendly: true,
     brand: {
       primaryColor: "#12080A",
@@ -950,8 +956,8 @@ export const venues: Venue[] = [
     neighborhood: "Westpoort / Houthaven",
     type: "Coffeeshop",
     layer: "cannabis",
-    image: "/venues/bulldog-amsterdam/foundation.jpg",
-    galleryImages: ["/venues/bulldog-amsterdam/foundation.jpg"],
+    image: "/venues/bulldog-amsterdam/the-first-interior.jpg",
+    galleryImages: ["/venues/bulldog-amsterdam/the-first-interior.jpg"],
     description: "The Bulldog's westernmost Amsterdam location sits in the port district — a different pace and crowd from the tourist-heavy Centrum stops. Earlier closing hours, port-area regulars, and a distinctly local feel. Worth the detour for the contrast alone.",
     highlights: [
       "Port district location — away from tourist centre",
@@ -969,7 +975,8 @@ export const venues: Venue[] = [
     featuredWeight: 60,
     partnerUrl: "https://thebulldog.com",
     referralCode: "xred-bulldog-port",
-    claimStatus: "partner",
+    claimStatus: "showcase",
+    photoNote: "Photos show other Bulldog locations in Amsterdam.",
     cannabisFriendly: true,
     brand: {
       primaryColor: "#12080A",
@@ -978,7 +985,7 @@ export const venues: Venue[] = [
       tagline: "Amsterdam port. Bulldog spirit.",
       logoText: "THE BULLDOG",
       logoUrl: "/venues/bulldog-amsterdam/logo.svg",
-      bannerUrl: "/venues/bulldog-amsterdam/foundation.jpg",
+      bannerUrl: "/venues/bulldog-amsterdam/the-first-interior.jpg",
       foundedYear: 1975,
       socials: {
         instagram: "https://www.instagram.com/thebulldogofficial/",
@@ -1020,7 +1027,7 @@ export const venues: Venue[] = [
     featuredWeight: 88,
     partnerUrl: "https://thebulldog.com",
     referralCode: "xred-bulldog-ex-police",
-    claimStatus: "partner",
+    claimStatus: "showcase",
     cannabisFriendly: true,
     brand: {
       primaryColor: "#12080A",
@@ -2822,7 +2829,7 @@ export const venues: Venue[] = [
     featuredWeight: 96,
     partnerUrl: "https://shoptyson20.eu/",
     referralCode: "xred-tyson-amsterdam",
-    claimStatus: "partner",
+    claimStatus: "showcase",
     cannabisFriendly: true,
     brand: {
       primaryColor: "#0A0808",
@@ -5154,7 +5161,8 @@ export const venues: Venue[] = [
     featuredWeight: 92,
     partnerUrl: "https://shoptyson20.eu/",
     referralCode: "xred-tyson-marbella",
-    claimStatus: "partner",
+    claimStatus: "showcase",
+    photoNote: "Photos show the Tyson 2.0 Amsterdam shops.",
     cannabisFriendly: true,
     brand: {
       primaryColor: "#0A0808",

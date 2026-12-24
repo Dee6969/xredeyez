@@ -12,10 +12,10 @@ export interface CityCenter {
 
 /**
  * Basemap configuration for all Leaflet surfaces.
- * Default: CARTO Voyager — a modern, Google-Maps-grade vector-styled
- * raster basemap with retina support ({r} → @2x automatically).
- * Set NEXT_PUBLIC_MAPTILER_KEY to switch to MapTiler Streets for
- * higher usage tiers without touching any component.
+ * Default: OpenStreetMap's own tiles, which need no key. (CARTO, used
+ * before, now watermarks keyless requests with "API KEY REQUIRED".)
+ * OSM gives no uptime promise to commercial sites, so set
+ * NEXT_PUBLIC_MAPTILER_KEY to move to MapTiler Streets for production.
  */
 export function getTileConfig(): { url: string; attribution: string; maxZoom: number } {
   const maptilerKey = process.env.NEXT_PUBLIC_MAPTILER_KEY;
@@ -27,9 +27,9 @@ export function getTileConfig(): { url: string; attribution: string; maxZoom: nu
     };
   }
   return {
-    url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-    attribution: '&copy; OpenStreetMap contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    maxZoom: 20,
+    url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 19,
   };
 }
 

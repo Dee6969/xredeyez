@@ -2,16 +2,26 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { SHOP_OPEN } from "../lib/shop";
 import { useCart } from "./CartContext";
 import GlobalSearch from "./GlobalSearch";
 
 const mobileNavItems = [
   {
-    label: "Explore",
+    label: "Cities",
+    href: "/cities",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="4" y="8" width="5" height="12"/><rect x="10" y="4" width="5" height="16"/><rect x="16" y="10" width="5" height="10"/>
+      </svg>
+    ),
+  },
+  {
+    label: "Places",
     href: "/explore",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
       </svg>
     ),
   },
@@ -22,15 +32,6 @@ const mobileNavItems = [
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
         <line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/>
-      </svg>
-    ),
-  },
-  {
-    label: "Cities",
-    href: "/cities",
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="4" y="8" width="5" height="12"/><rect x="10" y="4" width="5" height="16"/><rect x="16" y="10" width="5" height="10"/>
       </svg>
     ),
   },
@@ -46,24 +47,24 @@ const mobileNavItems = [
 ];
 
 const moreSheetItems = [
-  { label: "Guides", href: "/guides", note: "Long-form city intelligence" },
-  { label: "Saved", href: "/saved", note: "Your saved venues & routes" },
-  { label: "Profile", href: "/profile", note: "Your account" },
-  { label: "List Your Business", href: "/partners/list", note: "From £9.99/month" },
-  { label: "Premium", href: "/premium", note: "The traveller tier" },
+  { label: "Guides", href: "/guides", note: "Laws, etiquette and where to start" },
+  { label: "Saved", href: "/saved", note: "Places you've kept on this device" },
+  { label: "Premium", href: "/premium", note: "Traveller membership" },
+  { label: "List your business", href: "/partners/list", note: "From £9.99/month" },
 ];
 
 const desktopItems = [
-  { label: "Explore", href: "/explore" },
   { label: "Cities", href: "/cities" },
+  { label: "Places", href: "/explore" },
+  { label: "Map", href: "/map" },
   { label: "Guides", href: "/guides" },
   { label: "Medical", href: "/medical" },
-  { label: "Map", href: "/map" },
 ];
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
-  if (href === "/explore") return pathname === "/explore";
+  if (href === "/explore") return pathname === "/explore" || pathname.startsWith("/venues/");
+  if (href === "/cities" && pathname.endsWith("/map")) return false;
   if (href === "/map") return pathname === "/map" || pathname.endsWith("/map");
   return pathname === href || pathname.startsWith(`${href}/`);
 }
@@ -77,7 +78,7 @@ export default function PlatformNav() {
 
   useEffect(() => {
     if (!isHome) return;
-    const threshold = window.innerHeight * 0.72;
+    const threshold = window.innerHeight * 0.5;
     const onScroll = () => setHeroNav(window.scrollY < threshold);
     const frame = window.requestAnimationFrame(onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -86,6 +87,13 @@ export default function PlatformNav() {
       window.removeEventListener("scroll", onScroll);
     };
   }, [isHome]);
+
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMoreOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [moreOpen]);
 
   return (
     <>
@@ -113,9 +121,9 @@ export default function PlatformNav() {
           <GlobalSearch />
           <div className="hidden items-center gap-2 md:flex">
             <Link href="/partners/list" className="platform-nav-pill platform-list-pill">
-              List Your Business
+              List your business
             </Link>
-            {(pathname?.startsWith("/shop") || itemCount > 0) && (
+            {SHOP_OPEN && (pathname?.startsWith("/shop") || itemCount > 0) && (
             <button
               onClick={() => cartDispatch({ type: "OPEN" })}
               aria-label={`Cart${itemCount > 0 ? ` (${itemCount} items)` : ""}`}
@@ -131,9 +139,6 @@ export default function PlatformNav() {
               )}
             </button>
             )}
-            <Link href="/premium" className="platform-secondary-action" style={{ minHeight: "38px", padding: "9px 20px", fontSize: "13px" }}>
-              Premium
-            </Link>
           </div>
         </div>
       </nav>
@@ -150,7 +155,7 @@ export default function PlatformNav() {
               aria-current={active ? "page" : undefined}
               onClick={() => setMoreOpen(false)}
             >
-              <span style={{ position: "relative", color: active ? "var(--accent-red)" : "var(--text-muted)", transition: "color 200ms ease" }}>
+              <span style={{ position: "relative", color: "inherit", transition: "color 200ms ease" }}>
                 {item.icon}
               </span>
               {item.label}
@@ -165,7 +170,7 @@ export default function PlatformNav() {
           aria-controls="mobile-more-sheet"
           onClick={() => setMoreOpen((v) => !v)}
         >
-          <span style={{ position: "relative", color: moreOpen ? "var(--accent-red)" : "var(--text-muted)", transition: "color 200ms ease" }}>
+          <span style={{ position: "relative", color: "inherit", transition: "color 200ms ease" }}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
               <circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/>
               <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>
@@ -186,6 +191,7 @@ export default function PlatformNav() {
         className={`mobile-more-sheet${moreOpen ? " is-open" : ""}`}
         role="dialog"
         aria-label="More navigation"
+        inert={!moreOpen}
       >
         <div className="mobile-more-grab" aria-hidden />
         {moreSheetItems.map((item) => (
@@ -194,7 +200,6 @@ export default function PlatformNav() {
               <strong>{item.label}</strong>
               <em>{item.note}</em>
             </span>
-            <span aria-hidden>→</span>
           </Link>
         ))}
       </div>

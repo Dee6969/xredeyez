@@ -59,13 +59,6 @@ export default function MedicalUkPage() {
           <h1 className="platform-section-title medical-hero-title">{m.hero.title}</h1>
           <p className="medical-lede">{m.hero.lede}</p>
           <p className="medical-reviewed"><span className="med-verified-dot" aria-hidden />Reviewed {m.lastReviewed} · Editorial information, not medical advice</p>
-          <nav className="medical-jump" aria-label="On this page">
-            <a href="#pathway">The pathway</a>
-            <a href="#law">Know the law</a>
-            <a href="#faq">FAQ</a>
-            <Link href="/medical/clinics" className="is-clinics">Compare clinics →</Link>
-          </nav>
-
           <nav className="med-section-nav" aria-label="On this page">
             <a href="#pathway">The pathway</a>
             <a href="#eligibility">Eligibility</a>
