@@ -1,3 +1,4 @@
+import venuePhotos from "../data/venue-photos.json";
 import { timeZoneFor } from "./hours";
 import { getImageState, getVenueLayer, type DiscoveryLayer, type Venue } from "../data/platform";
 
@@ -32,7 +33,14 @@ const isLocal = (src?: string) => Boolean(src?.startsWith("/"));
 export function getVenuePhoto(venue: Venue): string | undefined {
   const trusted = ["verified", "official-source", "partner-supplied"].includes(getImageState(venue));
   if (trusted && isLocal(venue.image)) return venue.image;
-  return venue.galleryImages?.find(isLocal);
+  return venue.galleryImages?.find(isLocal) ?? getPhotoCredit(venue.id)?.src;
+}
+
+export interface PhotoCredit { src: string; by: string; licence: string; licenceUrl: string; page: string }
+
+/** Freely licensed photos (Wikimedia Commons). The licences require the credit to be shown. */
+export function getPhotoCredit(venueId: string): PhotoCredit | undefined {
+  return (venuePhotos as Record<string, PhotoCredit>)[venueId];
 }
 
 export function toCardData(venue: Venue): VenueCardData {

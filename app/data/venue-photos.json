@@ -1,0 +1,520 @@
+{
+ "ndsm-culture-yard": {
+  "src": "/venues/photos/375ac9784f.jpg",
+  "by": "Alf van Beem",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Ferrotopia_(atelier_va_Lieshout)_op_de_NDSM-werf_foto19.jpg"
+ },
+ "vondel-reset": {
+  "src": "/venues/photos/95357f0afd.jpg",
+  "by": "Dguendel",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Amsterdam,_Vondelpark,_at_the_pond-2.jpg"
+ },
+ "foodhallen-reset": {
+  "src": "/venues/photos/82332239ff.jpg",
+  "by": "Marion Golsteijn",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:De_Hallen_3.JPG"
+ },
+ "brouwerij-het-ij": {
+  "src": "/venues/photos/68c9db9920.jpg",
+  "by": "SJSV",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Brouwerijhetij.jpg"
+ },
+ "ron-gastrobar-amsterdam": {
+  "src": "/venues/photos/3cdbf48c2b.jpg",
+  "by": "Hay Kranen",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ron_Gastrobar_Amsterdam_(Q22950262)_-_Terras.jpg"
+ },
+ "conservatorium-amsterdam": {
+  "src": "/venues/photos/d16e57aeb2.jpg",
+  "by": "Ceescamel",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Van_Baerlestraat_27,_Paulus_Potterstraat_(1).jpg"
+ },
+ "volkshotel-amsterdam": {
+  "src": "/venues/photos/77469f0a5e.jpg",
+  "by": "Konrad Lischka",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Volkshotel,_Ex-Volkskrant_Volkshotel_Amsterdam.jpg"
+ },
+ "the-dylan-amsterdam": {
+  "src": "/venues/photos/5186fac382.jpg",
+  "by": "Rudolphous",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Amsterdam_-_Keizersgracht_384.JPG"
+ },
+ "pulitzer-amsterdam": {
+  "src": "/venues/photos/ca68894890.jpg",
+  "by": "Jimg944",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hotel_Pulitzer2.jpg"
+ },
+ "alinea-chicago": {
+  "src": "/venues/photos/a584300f32.jpg",
+  "by": "Rebecca Siegel",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Alinea_-_Front.jpg"
+ },
+ "wynn-las-vegas": {
+  "src": "/venues/photos/54ebb72fa9.jpg",
+  "by": "Alexander Migl",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Las_Vegas_Wynn_P4220706.jpg"
+ },
+ "the-mark-hotel-nyc": {
+  "src": "/venues/photos/f810a5b156.jpg",
+  "by": "Mig Gilbert from Brighton",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Mark_(49535376872).jpg"
+ },
+ "le-bernardin-nyc": {
+  "src": "/venues/photos/d51a3b6ab0.jpg",
+  "by": "Arnold Gatilao",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Interior_of_Le_Bernardin.jpg"
+ },
+ "bellagio-las-vegas": {
+  "src": "/venues/photos/be9cd0de3c.jpg",
+  "by": "Blane",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bellagio_outside.jpg"
+ },
+ "hells-kitchen-las-vegas": {
+  "src": "/venues/photos/6cc2122b4a.jpg",
+  "by": "Notdjey",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hell%27s_Kitchen_(45797062395).jpg"
+ },
+ "beverly-hills-hotel-la": {
+  "src": "/venues/photos/e373676e41.jpg",
+  "by": "Minnaert",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:BeverlyHillsHotel03.jpg"
+ },
+ "soho-house-berlin": {
+  "src": "/venues/photos/631ac45be7.jpg",
+  "by": "Ansgar Koreng",
+  "licence": "CC BY-SA 3.0 de",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Kaufhaus_Jona%C3%9F.jpg"
+ },
+ "katzs-deli-nyc": {
+  "src": "/venues/photos/91629137e7.png",
+  "by": "Alex Lozupone",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lozupone_katz2.png"
+ },
+ "chateau-marmont-la": {
+  "src": "/venues/photos/7604a67bd7.jpg",
+  "by": "Tony Mariotti from Los Angeles, United States",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chateau_Marmont_West_Hollywood_(51017770156).jpg"
+ },
+ "mandarin-oriental-barcelona": {
+  "src": "/venues/photos/b30683a619.jpg",
+  "by": "Mandarin Oriental Hotel Group",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mandarin_Oriental_Barcelona.jpg"
+ },
+ "palace-hotel-sf": {
+  "src": "/venues/photos/0d3b2d6d42.jpg",
+  "by": "BrokenSphere",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Palace_Hotel_from_1_Montgomery_St._roof_garden.JPG"
+ },
+ "hotel-arts-barcelona": {
+  "src": "/venues/photos/bfa18475b5.jpg",
+  "by": "Pere prlpz",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hotel_Arts_Barcelona.jpg"
+ },
+ "brown-palace-denver": {
+  "src": "/venues/photos/673521b662.jpg",
+  "by": "Onetwo1 at English Wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Brownpalace1.JPG"
+ },
+ "zuni-cafe-sf": {
+  "src": "/venues/photos/b6ba82353b.jpg",
+  "by": "Tfinc",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Zuni_Cafe_in_San_Francisco.jpg"
+ },
+ "el-palace-barcelona": {
+  "src": "/venues/photos/45f797c4d7.jpg",
+  "by": "Jordiferrer",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Font_de_Diana_i_Hotel_Palace_(Gran_Via,_Barcelona)_03.JPG"
+ },
+ "hotel-1898-barcelona": {
+  "src": "/venues/photos/eb9438f5f8.jpg",
+  "by": "Pere prlpz",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hotel_1898.jpg"
+ },
+ "lasarte-barcelona": {
+  "src": "/venues/photos/2a3b64ec8c.jpg",
+  "by": "Cataleirxs",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lasarte.jpg"
+ },
+ "disfrutar-barcelona": {
+  "src": "/venues/photos/7c0f4a66e3.jpg",
+  "by": "Pere prlpz",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Disfrutar.jpg"
+ },
+ "the-peninsula-bangkok": {
+  "src": "/venues/photos/44f74d8322.jpg",
+  "by": "Terence Ong",
+  "licence": "CC BY 2.5",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Peninsula_Bangkok.JPG"
+ },
+ "casa-camper-barcelona": {
+  "src": "/venues/photos/c76d939c5d.jpg",
+  "by": "Pere prlpz",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hotel_Casa_Camper.jpg"
+ },
+ "amanpuri-phuket": {
+  "src": "/venues/photos/d8a35d2044.jpg",
+  "by": "Tris T7",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:D85_0192_Amanpuri_Phuket_Thailand_Photographed_by_Trisorn_Triboon.jpg"
+ },
+ "das-stue-berlin": {
+  "src": "/venues/photos/6a39672afc.jpg",
+  "by": "Fridolin freudenfett",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tiergarten_Drakestra%C3%9Fe_Das_Stue-001.jpg"
+ },
+ "stanley-park-seawall": {
+  "src": "/venues/photos/001185e900.jpg",
+  "by": "bobanny",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Stanley_Seawall.jpg"
+ },
+ "drake-hotel-toronto": {
+  "src": "/venues/photos/f1e8d33d28.jpg",
+  "by": "Dillan Payne",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Drake_Hotel_Toronto,_September_19_2026_(02).jpg"
+ },
+ "fairmont-pacific-rim": {
+  "src": "/venues/photos/0ae7a352d6.jpg",
+  "by": "Klazu",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fairmont_Pacific_Rim_2015.jpg"
+ },
+ "fairmont-pacific-rim-vancouver": {
+  "src": "/venues/photos/0ae7a352d6.jpg",
+  "by": "Klazu",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fairmont_Pacific_Rim_2015.jpg"
+ },
+ "one-and-only-cape-town": {
+  "src": "/venues/photos/9e558db3d5.jpg",
+  "by": "Axxter99",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:One%26Only_Cape_Town.jpg"
+ },
+ "hotel-des-indes-den-haag": {
+  "src": "/venues/photos/7997792403.jpg",
+  "by": "Magalhães at Dutch Wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Hotel_des_Indes.JPG"
+ },
+ "hotel-new-york-rotterdam": {
+  "src": "/venues/photos/8227eb73a2.jpg",
+  "by": "F.Eveleens",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rotterdam_hotel_newyork.jpg"
+ },
+ "mauritshuis-den-haag": {
+  "src": "/venues/photos/43c92ed232.jpg",
+  "by": "Roman Boed from The Netherlands",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mauritshuis_Museum_(14346890947).jpg"
+ },
+ "louwman-museum-den-haag": {
+  "src": "/venues/photos/a73e9bbbbb.jpg",
+  "by": "Michiel1972",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Den_Haag_-_Louwman_Museum.jpg"
+ },
+ "markthal-rotterdam": {
+  "src": "/venues/photos/4dba04a184.jpg",
+  "by": "Exmpletree",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Markthal-Rotterdam.jpg"
+ },
+ "fenix-food-factory-rotterdam": {
+  "src": "/venues/photos/783722a379.jpg",
+  "by": "Fred Romero from Paris, France",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rotterdam_-_Fenix_Food_Factory_(1).jpg"
+ },
+ "zeitz-mocaa-cape-town": {
+  "src": "/venues/photos/efee46c76f.jpg",
+  "by": "Matti Blume",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Zeitz_Museum_of_Contemporary_Art_Africa,_Cape_Town_(_1050775).jpg"
+ },
+ "la-degustation-prague": {
+  "src": "/venues/photos/d049c16a6b.jpg",
+  "by": "Cloudz679",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:La_Degustation.jpg"
+ },
+ "depot-boijmans-rotterdam": {
+  "src": "/venues/photos/6ea8707507.jpg",
+  "by": "Rob Oo",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Skylines_and_curves.jpg"
+ },
+ "field-restaurant-prague": {
+  "src": "/venues/photos/d272cbff2d.jpg",
+  "by": "JiriMatejicek",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Praha_Stare_Mesto_Kozi_21_Field_b.jpg"
+ },
+ "vysehrad-prague": {
+  "src": "/venues/photos/b1b67e4407.jpg",
+  "by": "Tilman2007",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Praha_2,_Pevnost_Vy%C5%A1ehrad_20170808_014.jpg"
+ },
+ "prater-garten-berlin": {
+  "src": "/venues/photos/09d05800fe.jpg",
+  "by": "Superbass",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pratergarten_Berlin_Kastanienallee.JPG"
+ },
+ "almanac-x-alcron-prague": {
+  "src": "/venues/photos/c7f94868d6.jpg",
+  "by": "Marekprokes",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:HOTEL_ALCRON_EXTERIOR_DAY_16A5594.jpg"
+ },
+ "siam-park-tenerife": {
+  "src": "/venues/photos/51e37c0443.jpg",
+  "by": "Mataparda",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Siamparkentrada1.JPG"
+ },
+ "cross-club-prague": {
+  "src": "/venues/photos/28166cbacb.jpg",
+  "by": "Malyacko",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cross_Club_(1).jpg"
+ },
+ "boulders-beach-cape-town": {
+  "src": "/venues/photos/5ee86d6545.jpg",
+  "by": "Wikimedia Commons contributor",
+  "licence": "CC BY-SA 2.5",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Swimmers_at_Boulders_Beach,_Cape_Town.jpg"
+ },
+ "boros-collection-berlin": {
+  "src": "/venues/photos/dce8e913df.jpg",
+  "by": "Nicor",
+  "licence": "CC BY-SA 2.5",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Bunker_Berlin.jpg"
+ },
+ "puerto-banus-marina-marbella": {
+  "src": "/venues/photos/2a14ac8d3a.jpg",
+  "by": "__Lolo__",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Puerto_Ban%C3%BAs_Marbella.jpg"
+ },
+ "kirstenbosch-cape-town": {
+  "src": "/venues/photos/663b31fa37.jpg",
+  "by": "Didier B (Sam67fr)",
+  "licence": "CC BY 2.5",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Kirstenbosch_-_View_from_the_Botanical_Gardens.jpg"
+ },
+ "la-degustation-boheme-prague": {
+  "src": "/venues/photos/d049c16a6b.jpg",
+  "by": "Cloudz679",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:La_Degustation.jpg"
+ },
+ "dox-centre-prague": {
+  "src": "/venues/photos/5629325483.jpg",
+  "by": "Jan Slavík",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:DOX_Centre_for_Contemporary_Art.jpg"
+ },
+ "sagrada-familia-barcelona": {
+  "src": "/venues/photos/2cbd2cf542.jpg",
+  "by": "Canaan",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SF_maig_2026.jpg"
+ },
+ "art-gallery-of-ontario-toronto": {
+  "src": "/venues/photos/32670567b0.jpg",
+  "by": "Owen Byrne from Ottawa, Canada",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Art_Gallery_of_Ontario_entrance.jpg"
+ },
+ "kissa-tanto-vancouver": {
+  "src": "/venues/photos/cbe14754b8.jpg",
+  "by": "Premeditated Chaos",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kissa_Tanto_exterior_wide.jpg"
+ },
+ "van-gogh-museum-amsterdam": {
+  "src": "/venues/photos/d6ae7e9e7e.jpg",
+  "by": "Warrox",
+  "licence": "CC BY 2.5",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_Museum.jpg"
+ },
+ "restaurant-rijks-amsterdam": {
+  "src": "/venues/photos/12a90acce3.jpg",
+  "by": "Hanno Lans",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Restaurant_Rijks_02.jpg"
+ },
+ "casa-fuster-barcelona": {
+  "src": "/venues/photos/8ebc0e3215.jpg",
+  "by": "Paul Hermans",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Casa_Fuster_13-05-2009_18-54-56.JPG"
+ },
+ "granville-island-market-vancouver": {
+  "src": "/venues/photos/3c3c049b6f.jpg",
+  "by": "Ymblanter",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Granville_Island_Public_Market_1.jpg"
+ },
+ "shangri-la-toronto": {
+  "src": "/venues/photos/fb170408f3.jpg",
+  "by": "Canmenwalker",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Shangri-La_Toronto_2023.jpg"
+ },
+ "grey-area": {
+  "src": "/venues/photos/8d57889f7e.jpg",
+  "by": "The Drug Users Bible",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Grey_Area_Coffeeshop,_Amsterdam.jpg"
+ },
+ "boerejongens": {
+  "src": "/venues/photos/0087dacf36.jpg",
+  "by": "MaartjeW",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:BOEREJONGENS_COFFEESHOP_WEST_AMSTERDAM_-_FRONT.jpg"
+ },
+ "dampkring": {
+  "src": "/venues/photos/0fc1b4bf99.jpg",
+  "by": "The Drug Users Bible",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Original_Dampkring_Coffeeshop,_Amsterdam.jpg"
+ },
+ "green-house-centrum": {
+  "src": "/venues/photos/a0378f949d.jpg",
+  "by": "The Drug Users Bible",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Green_House_Coffeeshop,_Amsterdam.jpg"
+ },
+ "abraxas": {
+  "src": "/venues/photos/df22829f07.jpg",
+  "by": "Dominic Milton Trott",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Abraxas_Coffeeshop,_Amsterdam.jpg"
+ },
+ "tweede-kamer": {
+  "src": "/venues/photos/836e0dcbff.jpg",
+  "by": "The Drug Users Bible",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tweede_Kamer_Coffeeshop,_Amsterdam.jpg"
+ },
+ "boerejongens-centrum": {
+  "src": "/venues/photos/230eed6a1e.jpg",
+  "by": "Dominic Milton Trott",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Boerejongens_Coffeeshop_-_Amsterdam.jpg"
+ },
+ "the-plug-utopia": {
+  "src": "/venues/photos/f5091d275b.jpg",
+  "by": "The Drug Users Bible",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Plug_Coffeeshop,_Amsterdam.jpg"
+ }
+}

@@ -16,7 +16,7 @@ const columns = [
   },
 ];
 
-const legalLinks = [["Privacy", "/privacy"], ["Cookies", "/cookies"], ["Terms", "/terms"], ["Accessibility", "/accessibility"]];
+const legalLinks = [["Privacy", "/privacy"], ["Cookies", "/cookies"], ["Terms", "/terms"], ["Accessibility", "/accessibility"], ["Photo credits", "/photo-credits"]];
 
 export default function SiteFooter() {
   return (
