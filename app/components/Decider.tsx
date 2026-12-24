@@ -20,7 +20,7 @@ const readCity = () => {
   try { return window.localStorage.getItem(CITY_KEY); } catch { return null; }
 };
 
-export interface DeciderCity { id: string; name: string; image: string; types: DiscoveryLayer[] }
+export interface DeciderCity { id: string; name: string; image: string; counts: Record<DiscoveryLayer, number> }
 
 /** For people who don't want to browse: say what and where, get one place. */
 export default function Decider({ cities, children }: { cities: DeciderCity[]; children: React.ReactNode }) {
@@ -34,7 +34,9 @@ export default function Decider({ cities, children }: { cities: DeciderCity[]; c
   const resultRef = useRef<HTMLDivElement>(null);
 
   const city = cities.find((c) => c.id === (chosen ?? lastCity)) ?? cities[0];
-  const type = city.types.includes(want) ? want : city.types[0];
+  const wants = WANTS.filter((w) => city.counts[w.id] > 0);
+  const type = wants.some((w) => w.id === want) ? want : wants[0].id;
+  const allHref = `/explore?type=${type}&city=${city.id}`;
 
   const clear = () => { setResult(null); seen.current = []; setState("idle"); };
 
@@ -65,16 +67,19 @@ export default function Decider({ cities, children }: { cities: DeciderCity[]; c
         <p className="dec-line">
           Find me{" "}
           <select aria-label="What you want" value={type} onChange={(e) => { setWant(e.target.value as DiscoveryLayer); clear(); }}>
-            {WANTS.filter((w) => city.types.includes(w.id)).map((w) => <option key={w.id} value={w.id}>{w.label}</option>)}
+            {wants.map((w) => <option key={w.id} value={w.id}>{w.label}</option>)}
           </select>{" "}
           in{" "}
           <select aria-label="Where" value={city.id} onChange={(e) => { setChosen(e.target.value); clear(); }}>
             {cities.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </p>
-        <button type="button" className="dec-go" onClick={pick} disabled={state === "busy"}>
+        <div className="dec-buttons">
+          <button type="button" className="dec-go" onClick={pick} disabled={state === "busy"}>
           {state === "busy" ? "Picking" : result ? "Pick another" : "Pick one for me"}
         </button>
+        <Link href={allHref} className="dec-all">Show all {city.counts[type]}</Link>
+        </div>
         {state === "failed" && <p className="dec-fail" role="alert">That didn&apos;t load. Check your connection and try again.</p>}
 
         <div ref={resultRef} aria-live="polite">
@@ -93,7 +98,7 @@ export default function Decider({ cities, children }: { cities: DeciderCity[]; c
                   )}
                   <Link href={`/venues/${result.slug}`}>See details</Link>
                 </p>
-                {total > 1 && <p className="dec-card-note">Picked at random from {total}. <Link href={`/explore?type=${type}&city=${city.id}`}>See them all</Link></p>}
+                {total > 1 && <p className="dec-card-note">Picked at random from {total}.</p>}
               </div>
             </article>
           )}

@@ -85,7 +85,7 @@ export default function BrandSite({ venue, nearby }: { venue: Venue; nearby: Ret
       <section className="bs-hero" id="top">
         {site.hero && (
           <div className="bs-hero-photo">
-            <Image src={site.hero} alt={venue.imageAlt ?? `${fullName}, ${venue.city}`} fill priority sizes="100vw" style={{ objectFit: "cover" }} />
+            <Image src={site.hero} alt={`${fullName}, ${venue.city}`} fill priority sizes="100vw" style={{ objectFit: "cover" }} />
           </div>
         )}
         <div className="bs-hero-text">

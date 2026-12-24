@@ -5,7 +5,7 @@ import Decider from "./components/Decider";
 import PlatformNav from "./components/PlatformNav";
 import SearchLauncher from "./components/SearchLauncher";
 import SiteFooter from "./components/SiteFooter";
-import { cities, getSortedVenuesByCity, getVenueLayer, venues } from "./data/platform";
+import { cities, getSortedVenuesByCity, getVenueLayer, venues, type DiscoveryLayer } from "./data/platform";
 import { guides } from "./data/guides";
 import { LAYERS } from "./lib/layers";
 import { websiteSchema, toJsonLd } from "./lib/schema";
@@ -34,7 +34,9 @@ const deciderCities = cities.map((city) => ({
   id: city.id,
   name: city.name,
   image: city.heroImage,
-  types: LAYERS.map((layer) => layer.id).filter((id) => getSortedVenuesByCity(city.id).some((v) => getVenueLayer(v) === id)),
+  counts: Object.fromEntries(
+    LAYERS.map(({ id }) => [id, getSortedVenuesByCity(city.id).filter((v) => getVenueLayer(v) === id).length]),
+  ) as Record<DiscoveryLayer, number>,
 }));
 
 export default function Home() {
