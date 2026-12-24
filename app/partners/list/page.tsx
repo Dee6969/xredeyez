@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PlatformShell from "../../components/PlatformShell";
+import { planPrice } from "../../lib/plans";
 
 export const metadata = {
   title: "List Your Business — Reach Cannabis Travellers | XRED EYEZ",
@@ -52,7 +53,7 @@ const packages = [
   {
     id: "launch",
     name: "Launch Partner",
-    price: "£9.99",
+    price: planPrice("launch"),
     per: "/month",
     summary: "Your premium brand page, live on the platform. Founding rate while we build the network — locked in for as long as you stay.",
     features: [
@@ -71,7 +72,7 @@ const packages = [
   {
     id: "featured",
     name: "Featured Partner",
-    price: "£49.99",
+    price: planPrice("featured"),
     per: "/month",
     summary: "Everything in Launch, plus priority visibility: be the first venue travellers see in your city and category.",
     features: [
@@ -88,7 +89,7 @@ const packages = [
   {
     id: "premium",
     name: "Premium Partner",
-    price: "£99.99",
+    price: planPrice("premium"),
     per: "/month",
     summary: "Everything in Featured, plus commerce and intelligence: bookings, referral tracking, and your own performance dashboard.",
     features: [

@@ -507,3 +507,27 @@
 .ft-legal a:not(.platform-brand) { font-size: 14px; }
 @media (min-width: 800px) { .ft-top { grid-template-columns: 2fr 1fr 1fr 1fr; } .ft-brand { grid-column: auto; } }
 @media (max-width: 767px) { .ft-inner { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); } }
+
+/* ── Claim page ── */
+.claim-cols { display: grid; gap: 40px; padding: 12px 0 72px; }
+.claim-notice { max-width: 640px; margin: 4px 0 20px; padding: 14px 16px; border-left: 3px solid var(--xgreen); background: var(--panel); font-size: 16px; line-height: 1.5; color: var(--text-secondary); }
+.claim-notice strong { color: var(--text-primary); }
+.claim-cols .claim-form { gap: 20px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; align-content: start; }
+.claim-cols .claim-form > label, .claim-plans legend { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.claim-cols .claim-form input:focus, .claim-cols .claim-form select:focus, .claim-cols .claim-form textarea:focus { border-color: var(--xgreen); box-shadow: 0 0 0 3px rgba(132, 197, 31, 0.28); }
+.claim-cols .claim-form .btn-main { justify-self: start; }
+.claim-plans { min-width: 0; margin: 0; padding: 0; border: 0; }
+.claim-plans legend { margin-bottom: 8px; padding: 0; }
+.claim-cols .claim-plans label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; font-weight: 400; line-height: 1.45; cursor: pointer; }
+.claim-cols .claim-plans input { width: 20px; height: 20px; margin: 1px 0 0; padding: 0; accent-color: var(--xgreen); }
+.claim-plans b { display: block; font-weight: 600; color: var(--text-primary); }
+.claim-plans em { font-style: normal; font-weight: 600; color: var(--text-primary); white-space: nowrap; }
+.claim-side h2 { margin-bottom: 12px; font-family: var(--font-display); font-size: 24px; font-weight: 700; }
+.claim-side ol { margin: 0 0 20px; padding-left: 22px; list-style: decimal; }
+.claim-side li { padding: 4px 0; }
+.claim-side li, .claim-side p { font-size: 16px; line-height: 1.55; color: var(--text-secondary); }
+.claim-side p + p { margin-top: 12px; }
+.claim-side a { color: #a5dc4a; text-underline-offset: 3px; text-decoration: underline; }
+@media (min-width: 900px) {
+  .claim-cols { grid-template-columns: minmax(0, 1fr) 320px; gap: 72px; }
+}

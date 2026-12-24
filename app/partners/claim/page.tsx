@@ -1,83 +1,67 @@
 import Link from "next/link";
 import PartnerClaimForm from "../../components/PartnerClaimForm";
 import PlatformShell from "../../components/PlatformShell";
-import { getVenue, venues } from "../../data/platform";
+import { cities, getVenue, venues } from "../../data/platform";
 
 export const metadata = {
   alternates: { canonical: "https://www.redeyez.co.uk/partners/claim" },
-  openGraph: { title: "Claim Your Listing | XRED EYEZ Partners", description: "Claim and verify your venue or clinic profile from £9.99/month at the founding rate.", type: "website", url: "https://www.redeyez.co.uk/partners/claim" },
-  title: "Claim Listing | XRED EYEZ",
-  description: "Claim or upgrade a venue listing on XRED EYEZ.",
+  openGraph: { title: "Claim your listing | XRED EYEZ", description: "Correct your listing for free, or get your own branded page from £9.99 a month.", type: "website", url: "https://www.redeyez.co.uk/partners/claim" },
+  title: "Claim your listing | XRED EYEZ",
+  description: "Run a venue on XRED EYEZ? Correct your listing for free, or get your own branded page from £9.99 a month.",
 };
 
 interface ClaimListingPageProps {
-  searchParams: Promise<{ venue?: string; package?: string }>;
+  searchParams: Promise<{ venue?: string; package?: string; checkout?: string }>;
 }
 
 export default async function ClaimListingPage({ searchParams }: ClaimListingPageProps) {
-  const { venue, package: packageId } = await searchParams;
-  const currentVenue = venue ? getVenue(venue) : undefined;
-  const slimVenues = venues.map(({ id, name, city, slug }) => ({ id, name, city, slug }));
+  const { venue: venueSlug, package: packageId, checkout } = await searchParams;
+  const venue = venueSlug ? getVenue(venueSlug) : undefined;
+  const groups = cities
+    .map((city) => ({
+      city: city.name,
+      venues: venues
+        .filter((item) => item.cityId === city.id)
+        .map(({ name, slug }) => ({ name, slug }))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    }))
+    .filter((group) => group.venues.length > 0);
 
   return (
     <PlatformShell>
-      <section className="platform-hero">
-        <div className="eyebrow">PARTNERS</div>
-        <h1 className="platform-title">Claim your listing.</h1>
-        <p className="platform-lede">
-          Free profiles, featured placements, premium map pins, city sponsorships, and referral-ready partner actions.
-        </p>
-        <div className="platform-action-row">
-          <Link href="/cities/amsterdam/map" data-hover className="platform-primary-action">
-            View Map Inventory
-          </Link>
-          <Link href="/explore" data-hover className="platform-secondary-action">
-            Explore Platform
-          </Link>
-        </div>
-      </section>
+      <div className="wrap">
+        <header className="page-head">
+          <h1>{venue ? `Is ${venue.name} yours?` : "Claim your listing"}</h1>
+          <p>Fix your details for free, or get your own branded page from £9.99 a month.</p>
+        </header>
 
-      <section className="platform-section">
-        <div className="platform-info-strip">
-          <div>
-            <span>Where am I?</span>
-            <strong>Partner claim</strong>
-          </div>
-          <div>
-            <span>What can I do?</span>
-            <strong>Claim, feature, sponsor</strong>
-          </div>
-          <div>
-            <span>Tap next</span>
-            <strong>Send enquiry</strong>
-          </div>
-        </div>
-      </section>
+        {checkout && (
+          <p className="claim-notice" role="status">
+            <strong>Card payment isn&apos;t working right now, and you haven&apos;t been charged.</strong>{" "}
+            Send us your details here and we&apos;ll set up your listing by email.
+          </p>
+        )}
 
-      <section className="platform-section">
-        <div className="claim-layout">
+        <div className="claim-cols">
           <PartnerClaimForm
-            venues={slimVenues}
-            currentVenue={currentVenue ? { id: currentVenue.id, name: currentVenue.name, city: currentVenue.city, slug: currentVenue.slug } : undefined}
-            packageId={packageId}
+            groups={groups}
+            currentVenue={venue ? { name: venue.name, slug: venue.slug } : undefined}
+            packageId={packageId ?? (checkout ? "launch" : undefined)}
           />
 
-          <aside className="platform-panel">
-            <div className="eyebrow">COMMERCIAL OPTIONS</div>
-            <h2 className="mt-4 font-display text-[36px] leading-none text-[var(--bone)]">Revenue rails are ready.</h2>
-            <p>
-              The platform supports free listings, featured venue cards, premium map pins, sponsored city slots,
-              referral links, booking CTAs, and future dashboard access.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <span className="vibe-chip">Featured listing</span>
-              <span className="vibe-chip">Premium pin</span>
-              <span className="vibe-chip">City sponsor</span>
-              <span className="vibe-chip">Referral CTA</span>
-            </div>
+          <aside className="claim-side">
+            <h2>What happens next</h2>
+            <ol>
+              <li>We check that you run the venue.</li>
+              <li>You send us your photos, links and opening hours.</li>
+              <li>We show you the page before it goes live.</li>
+            </ol>
+            <p>You pay nothing by sending this form. No setup fee, and you can cancel a paid plan at any time.</p>
+            <p><Link href="/premium">See an example branded page</Link></p>
+            <p><Link href="/partners/list">Compare the plans</Link></p>
           </aside>
         </div>
-      </section>
+      </div>
     </PlatformShell>
   );
 }

@@ -2,18 +2,19 @@
 import Link from "next/link";
 import { useState } from "react";
 import { trackEvent } from "../lib/analytics";
+import { PLANS } from "../lib/plans";
 
-type SlimVenue = { id: string; name: string; city: string; slug: string };
+type VenueOption = { name: string; slug: string };
 
 interface PartnerClaimFormProps {
-  venues: SlimVenue[];
-  currentVenue?: SlimVenue;
+  groups: { city: string; venues: VenueOption[] }[];
+  currentVenue?: VenueOption;
   packageId?: string;
 }
 
 type FormState = "idle" | "sending" | "sent" | "error";
 
-export default function PartnerClaimForm({ venues, currentVenue: venue, packageId }: PartnerClaimFormProps) {
+export default function PartnerClaimForm({ groups, currentVenue, packageId }: PartnerClaimFormProps) {
   const [state, setState] = useState<FormState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -30,7 +31,7 @@ export default function PartnerClaimForm({ venues, currentVenue: venue, packageI
       email: String(data.get("email") || ""),
       phone: String(data.get("phone") || ""),
       message: String(data.get("message") || ""),
-      packageId: packageId || "",
+      packageId: String(data.get("plan") || ""),
       sourcePage: typeof window !== "undefined" ? window.location.pathname + window.location.search : "",
     };
 
@@ -58,64 +59,82 @@ export default function PartnerClaimForm({ venues, currentVenue: venue, packageI
     }
   }
 
+  // Picking a listing fills in the business name, unless they have typed their own.
+  function handleVenueChange(event: React.ChangeEvent<HTMLSelectElement>) {
+    const { selectedOptions, value, form } = event.currentTarget;
+    const nameField = form?.elements.namedItem("businessName");
+    if (nameField instanceof HTMLInputElement && (!nameField.value || nameField.dataset.filled === nameField.value)) {
+      nameField.value = value ? selectedOptions[0].text : "";
+      nameField.dataset.filled = nameField.value;
+    }
+  }
+
+  if (state === "sent") {
+    return (
+      <div className="claim-form" role="status">
+        <h2>Thanks, we&apos;ve got it.</h2>
+        <p>We&apos;ll reply by email, usually within two working days.</p>
+        <p><Link href="/explore" className="btn-quiet">Browse places</Link></p>
+      </div>
+    );
+  }
+
+  const chosen = PLANS.some((plan) => plan.id === packageId) ? packageId : "correction";
+
   return (
-    <form className="claim-form platform-card" onSubmit={handleSubmit}>
-      <div className="eyebrow">LEAD FORM</div>
-      <h2>Partner enquiry</h2>
-      {state === "sent" ? (
-        <div className="claim-success">
-          <strong>Enquiry received.</strong>
-          <p>
-            Thanks — the partnerships team has your details and will reply by email, usually within
-            two working days.
-          </p>
-          <Link href="/cities" data-hover className="platform-primary-action">
-            Back to the cities
-          </Link>
-        </div>
-      ) : (
-        <>
-          <label>
-            Listing
-            <select name="venue" defaultValue={venue?.slug || ""}>
-              <option value="">New / not listed yet</option>
-              {venues.map((item) => (
-                <option key={item.id} value={item.slug}>
-                  {item.name} - {item.city}
-                </option>
-              ))}
-            </select>
+    <form className="claim-form" onSubmit={handleSubmit}>
+      <label>
+        Your listing
+        <select name="venue" defaultValue={currentVenue?.slug || ""} onChange={handleVenueChange}>
+          <option value="">Not listed yet</option>
+          {groups.map((group) => (
+            <optgroup key={group.city} label={group.city}>
+              {group.venues.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+
+      <fieldset className="claim-plans">
+        <legend>What would you like?</legend>
+        <label>
+          <input type="radio" name="plan" value="correction" defaultChecked={chosen === "correction"} />
+          <span><b>Add or correct a listing</b> Name, address, hours, photo or link.</span>
+          <em>Free</em>
+        </label>
+        {PLANS.map((plan) => (
+          <label key={plan.id}>
+            <input type="radio" name="plan" value={plan.id} defaultChecked={chosen === plan.id} />
+            <span><b>{plan.name}</b> {plan.short}</span>
+            <em>{plan.price}/month</em>
           </label>
-          <label>
-            Business name
-            <input name="businessName" defaultValue={venue?.name || ""} required />
-          </label>
-          <label>
-            Contact name
-            <input name="contactName" required />
-          </label>
-          <label>
-            Email
-            <input name="email" type="email" required />
-          </label>
-          <label>
-            Phone / WhatsApp
-            <input name="phone" />
-          </label>
-          <label>
-            What do you want?
-            <textarea name="message" rows={5} placeholder="Claim listing, featured profile, premium pin, city sponsorship, booking link, referral setup..." />
-          </label>
-          {state === "error" && (
-            <p role="alert" className="claim-error">
-              {errorMessage}
-            </p>
-          )}
-          <button type="submit" data-hover className="platform-primary-action" disabled={state === "sending"}>
-            {state === "sending" ? "Sending…" : "Send Enquiry"}
-          </button>
-        </>
-      )}
+        ))}
+      </fieldset>
+
+      <label>
+        Business name
+        <input name="businessName" defaultValue={currentVenue?.name || ""} autoComplete="organization" required />
+      </label>
+      <label>
+        Your name
+        <input name="contactName" autoComplete="name" required />
+      </label>
+      <label>
+        Email
+        <input name="email" type="email" autoComplete="email" required />
+      </label>
+      <label>
+        Phone or WhatsApp (optional)
+        <input name="phone" type="tel" autoComplete="tel" />
+      </label>
+      <label>
+        Anything to add or correct? (optional)
+        <textarea name="message" rows={4} />
+      </label>
+      {state === "error" && <p role="alert" className="claim-error">{errorMessage}</p>}
+      <button type="submit" className="btn-main" disabled={state === "sending"}>
+        {state === "sending" ? "Sending…" : "Send to XRED EYEZ"}
+      </button>
     </form>
   );
 }
