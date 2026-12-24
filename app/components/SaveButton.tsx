@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { trackEvent } from "../lib/analytics";
+import { mergeSavedKeys } from "../lib/merged-venues";
 
 interface SaveButtonProps {
   itemType: "city" | "venue" | "vibe" | "collection";
@@ -26,7 +27,7 @@ function readRaw() {
 
 function parse(raw: string): string[] {
   try {
-    return JSON.parse(raw) as string[];
+    return mergeSavedKeys(JSON.parse(raw) as string[]);
   } catch {
     return [];
   }

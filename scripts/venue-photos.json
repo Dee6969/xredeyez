@@ -315,15 +315,6 @@
   "page": "https://commons.wikimedia.org/wiki/File:Fairmont_Pacific_Rim_2015.jpg"
  },
  {
-  "id": "fairmont-pacific-rim-vancouver",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Fairmont_Pacific_Rim_2015.jpg",
-  "src": "/venues/photos/0ae7a352d6.jpg",
-  "by": "Klazu",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Fairmont_Pacific_Rim_2015.jpg"
- },
- {
   "id": "one-and-only-cape-town",
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/One%26Only_Cape_Town.jpg/1280px-One%26Only_Cape_Town.jpg",
   "src": "/venues/photos/9e558db3d5.jpg",
@@ -502,15 +493,6 @@
   "licence": "CC BY 2.5",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
   "page": "https://commons.wikimedia.org/wiki/File:Kirstenbosch_-_View_from_the_Botanical_Gardens.jpg"
- },
- {
-  "id": "la-degustation-boheme-prague",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/La_Degustation.jpg/1280px-La_Degustation.jpg",
-  "src": "/venues/photos/d049c16a6b.jpg",
-  "by": "Cloudz679",
-  "licence": "CC0",
-  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:La_Degustation.jpg"
  },
  {
   "id": "dox-centre-prague",
@@ -745,15 +727,6 @@
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Marbella_Club_Hotel2.jpg"
- },
- {
-  "id": "marbella-club-marbella",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Marbella_Club_Hotel.jpg/1280px-Marbella_Club_Hotel.jpg",
-  "src": "/venues/photos/e921404cef.jpg",
-  "by": "Jeff Hitchcock",
-  "licence": "CC BY 2.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Marbella_Club_Hotel.jpg"
  },
  {
   "id": "four-seasons-prague",
@@ -2026,16 +1999,6 @@
   "area": "Herengracht, Amsterdam"
  },
  {
-  "id": "hoxton-amsterdam",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Herengracht_2010.JPG/1280px-Herengracht_2010.JPG",
-  "src": "/venues/photos/96fa80c7d6.jpg",
-  "by": "Владимир Шеляпин",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Herengracht_2010.JPG",
-  "area": "Herengracht, Amsterdam"
- },
- {
   "id": "sir-adam-amsterdam",
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/2012-06-02_ZevenProv_EYE.jpg/1280px-2012-06-02_ZevenProv_EYE.jpg",
   "src": "/venues/photos/485b335262.jpg",
@@ -2776,16 +2739,6 @@
   "area": "Malá Strana, Prague"
  },
  {
-  "id": "augustine-hotel-prague",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/CharlesBridgeMalaStranaPragueCzechRepublic.jpg/1280px-CharlesBridgeMalaStranaPragueCzechRepublic.jpg",
-  "src": "/venues/photos/9223cb8642.jpg",
-  "by": "Massimo Catarinella",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:CharlesBridgeMalaStranaPragueCzechRepublic.jpg",
-  "area": "Malá Strana, Prague"
- },
- {
   "id": "lokal-prague",
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Dlouh%C3%A1_26_%28Prague%29.jpg/1280px-Dlouh%C3%A1_26_%28Prague%29.jpg",
   "src": "/venues/photos/e71b0ad598.jpg",
@@ -2813,16 +2766,6 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:The_Victoria_and_Alfred_Waterfront,_Cape_Town,_South_Africa.jpg",
-  "area": "V&A Waterfront, Cape Town"
- },
- {
-  "id": "the-silo-hotel-cape-town",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Cape_Town_Waterfront.jpg/1280px-Cape_Town_Waterfront.jpg",
-  "src": "/venues/photos/3c6092f570.jpg",
-  "by": "Andreas Tusche",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:Cape_Town_Waterfront.jpg",
   "area": "V&A Waterfront, Cape Town"
  },
  {
@@ -2927,16 +2870,6 @@
  },
  {
   "id": "alo-toronto",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Spadina_Avenue_July_2011.jpg/1280px-Spadina_Avenue_July_2011.jpg",
-  "src": "/venues/photos/1bb6164081.jpg",
-  "by": "Danielle Scott",
-  "licence": "CC BY-SA 2.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Spadina_Avenue_July_2011.jpg",
-  "area": "Spadina Avenue, Toronto"
- },
- {
-  "id": "alo-restaurant-toronto",
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Spadina_Avenue_July_2011.jpg/1280px-Spadina_Avenue_July_2011.jpg",
   "src": "/venues/photos/1bb6164081.jpg",
   "by": "Danielle Scott",

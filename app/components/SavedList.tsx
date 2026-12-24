@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { mergeSavedKeys } from "../lib/merged-venues";
 
 type SlimVenue = { id: string; name: string; city: string; neighborhood: string; slug: string };
 type SlimCity = { id: string; name: string; country: string; slug: string };
@@ -16,7 +17,7 @@ const storageKey = "xred-saved-items";
 
 function readSaved() {
   try {
-    return JSON.parse(window.localStorage.getItem(storageKey) || "[]") as string[];
+    return mergeSavedKeys(JSON.parse(window.localStorage.getItem(storageKey) || "[]") as string[]);
   } catch {
     return [];
   }
