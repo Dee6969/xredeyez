@@ -86,11 +86,12 @@ export default function Decider({ cities, children }: { cities: DeciderCity[]; c
           {result && (
             <article className="dec-card" key={result.id}>
               <div className="dec-card-img">
-                <VenueVisual photo={result.photo} accent={result.accent} layer={result.layer} name={result.name} sizes="160px" />
+                <VenueVisual photo={result.photo} photoArea={result.photoArea} accent={result.accent} layer={result.layer} name={result.name} sizes="160px" />
               </div>
               <div>
                 <h2><Link href={`/venues/${result.slug}`}>{result.name}</Link></h2>
                 <p>{result.type}, {result.neighborhood}</p>
+                {result.photoArea && <p className="dec-card-note">Area photo: {result.photoArea}</p>}
                 <OpenNow hours={result.hours} zone={result.zone} showClosed />
                 <p className="dec-card-links">
                   {result.lat && result.lng && (

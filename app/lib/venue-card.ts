@@ -14,6 +14,8 @@ export interface VenueCardData {
   neighborhood: string;
   description: string;
   photo?: string;
+  /** The area the photo shows, when it is not of the venue itself. */
+  photoArea?: string;
   accent: string;
   hours?: string;
   zone: string | null;
@@ -33,10 +35,17 @@ const isLocal = (src?: string) => Boolean(src?.startsWith("/"));
 export function getVenuePhoto(venue: Venue): string | undefined {
   const trusted = ["verified", "official-source", "partner-supplied"].includes(getImageState(venue));
   if (trusted && isLocal(venue.image)) return venue.image;
-  return venue.galleryImages?.find(isLocal) ?? getPhotoCredit(venue.id)?.src;
+  const credit = getPhotoCredit(venue.id);
+  return venue.galleryImages?.find(isLocal) ?? (credit?.area ? undefined : credit?.src);
 }
 
-export interface PhotoCredit { src: string; by: string; licence: string; licenceUrl: string; page: string }
+/** Stand-in for venues we hold no photo of: a labelled photo of the area they are in. */
+export function getAreaPhoto(venue: Venue): (PhotoCredit & { area: string }) | undefined {
+  const credit = getPhotoCredit(venue.id);
+  return credit?.area && !getVenuePhoto(venue) ? { ...credit, area: credit.area } : undefined;
+}
+
+export interface PhotoCredit { src: string; by: string; licence: string; licenceUrl: string; page: string; /** Set when the photo shows the neighbourhood, not the venue. Always say so next to it. */ area?: string }
 
 /** Freely licensed photos (Wikimedia Commons). The licences require the credit to be shown. */
 export function getPhotoCredit(venueId: string): PhotoCredit | undefined {
@@ -45,6 +54,7 @@ export function getPhotoCredit(venueId: string): PhotoCredit | undefined {
 
 export function toCardData(venue: Venue): VenueCardData {
   const isPartner = venue.claimStatus === "partner";
+  const area = getAreaPhoto(venue);
   return {
     id: venue.id,
     slug: venue.slug,
@@ -55,7 +65,8 @@ export function toCardData(venue: Venue): VenueCardData {
     city: venue.city,
     neighborhood: venue.neighborhood,
     description: venue.description,
-    photo: getVenuePhoto(venue),
+    photo: getVenuePhoto(venue) ?? area?.src,
+    photoArea: area?.area,
     accent: venue.brand?.accentColor || "#C2A878",
     hours: venue.openingHours,
     zone: timeZoneFor(venue.cityId, venue.coordinates?.lng),

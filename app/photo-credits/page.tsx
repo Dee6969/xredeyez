@@ -20,12 +20,12 @@ export default function PhotoCreditsPage() {
       <div className="wrap">
         <header className="page-head">
           <h1>Photo credits</h1>
-          <p>These venue photos come from Wikimedia Commons under free licences. We crop them to fit. Thank you to everyone who shared them.</p>
+          <p>These photos come from Wikimedia Commons under free licences. Where we have no photo of a venue, we show its area and say so. We crop them to fit. Thank you to everyone who shared them.</p>
         </header>
         <ul className="credits">
           {credited.map(({ venue, credit }) => (
             <li key={venue.id}>
-              <Link href={`/venues/${venue.slug}`}>{venue.name}, {venue.city}</Link>: <a href={credit.page}>{credit.by}</a>,{" "}
+              <Link href={`/venues/${venue.slug}`}>{venue.name}, {venue.city}</Link>{credit.area && ` (area photo: ${credit.area})`}: <a href={credit.page}>{credit.by}</a>,{" "}
               {credit.licenceUrl ? <a href={credit.licenceUrl}>{credit.licence}</a> : credit.licence}
             </li>
           ))}

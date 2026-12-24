@@ -11,6 +11,7 @@ export default function VenueTile({ card, showCity = true, distance }: { card: V
       <div className="vt-media">
         <VenueVisual
           photo={card.photo}
+          photoArea={card.photoArea}
           accent={card.accent}
           layer={card.layer}
           name={card.name}
@@ -28,6 +29,7 @@ export default function VenueTile({ card, showCity = true, distance }: { card: V
           <OpenNow hours={card.hours} zone={card.zone} />
           {distance && <span>{distance}</span>}
         </p>
+        {card.photoArea && <p className="vt-area">Area photo: {card.photoArea}</p>}
         <p className="vt-desc">{card.description}</p>
         {card.isPartner && <p className="vt-partner">Premium Partner</p>}
         {card.isShowcase && <p className="vt-example">Example premium page</p>}

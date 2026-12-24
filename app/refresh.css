@@ -310,6 +310,7 @@
 .vt-link::after { content: ""; position: absolute; inset: 0; }
 .vt:hover .vt-link { color: #a5dc4a; }
 .vt-meta { margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--text-secondary); }
+.vt-area { margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--text-secondary); }
 .vt-desc {
   display: -webkit-box;
   -webkit-box-orient: vertical;

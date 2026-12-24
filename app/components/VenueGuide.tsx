@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getCity, getVenueLayer, type Venue } from "../data/platform";
 import { formatWalk, type nearestVenues } from "../lib/distance";
 import { timeZoneFor } from "../lib/hours";
-import { bookingHref, getPhotoCredit, getVenuePhoto } from "../lib/venue-card";
+import { bookingHref, getAreaPhoto, getPhotoCredit, getVenuePhoto } from "../lib/venue-card";
 import AddToRouteButton from "./AddToRouteButton";
 import ComplianceNote from "./ComplianceNote";
 import OpenNow from "./OpenNow";
@@ -24,7 +24,8 @@ export default function VenueGuide({
 }) {
   const layer = getVenueLayer(venue);
   const showRules = layer === "cannabis" || venue.cannabisFriendly;
-  const photo = getVenuePhoto(venue);
+  const area = getAreaPhoto(venue);
+  const photo = getVenuePhoto(venue) ?? area?.src;
   const credit = getPhotoCredit(venue.id);
   const claimHref = `/partners/claim?venue=${venue.slug}`;
 
@@ -58,6 +59,7 @@ export default function VenueGuide({
         <div className="vg-media">
           <VenueVisual
             photo={photo}
+            photoArea={area?.area}
             accent={venue.brand?.accentColor || "#C2A878"}
             layer={layer}
             name={venue.name}
@@ -67,6 +69,7 @@ export default function VenueGuide({
         </div>
         {credit && credit.src === photo && (
           <figcaption>
+            {area && <strong>This is {area.area}, not {venue.name} itself. </strong>}
             Photo: <a href={credit.page} target="_blank" rel="noopener noreferrer">{credit.by}</a>,{" "}
             {credit.licenceUrl ? <a href={credit.licenceUrl} target="_blank" rel="noopener noreferrer">{credit.licence}</a> : credit.licence}, cropped
           </figcaption>

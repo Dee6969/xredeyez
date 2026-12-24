@@ -8,6 +8,7 @@ const ICONS = { cannabis: Leaf, stay: BedDouble, eat: UtensilsCrossed, do: Compa
 /** A real photo if we hold one; otherwise a poster of the venue's initial in its own colours. */
 export default function VenueVisual({
   photo,
+  photoArea,
   accent,
   layer,
   name,
@@ -15,6 +16,7 @@ export default function VenueVisual({
   priority = false,
 }: {
   photo?: string;
+  photoArea?: string;
   accent: string;
   layer: DiscoveryLayer;
   name: string;
@@ -22,7 +24,7 @@ export default function VenueVisual({
   priority?: boolean;
 }) {
   if (photo) {
-    return <Image src={photo} alt={name} fill sizes={sizes} priority={priority} style={{ objectFit: "cover" }} />;
+    return <Image src={photo} alt={photoArea ? `${photoArea}, the area around ${name}` : name} fill sizes={sizes} priority={priority} style={{ objectFit: "cover" }} />;
   }
   const Icon = ICONS[layer];
   const initial = name.replace(/^(the|coffeeshop|restaurant|hotel|caf[eé]|bar)\s+/i, "").match(/[\p{L}\p{N}]/u)?.[0] ?? name[0];
